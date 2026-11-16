@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>imav_arena</name>
+  <version>0.1.0</version>
+  <description>
+    The IMAV 2026 indoor arena as a ROS 2 package: the SDF world, its models,
+    and launch files that bring it up in Gazebo Garden with PX4 SITL attached.
+
+    The shipped arena.sdf is Fortress-flavoured and declares no sensor systems
+    and no physical environment, so it is DERIVED at launch time into a world
+    PX4 can fly in. See imav_arena/derive_world.py for what that means and why.
+  </description>
+
+  <maintainer email="pedrorabelosaraiva0@gmail.com">VLNontheFly</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>mira_description</exec_depend>
+
+  <!-- Gazebo Garden and the Micro XRCE-DDS Agent are not ROS packages and have
+       no rosdep keys in this workspace; install them alongside this one.
+       PX4 SITL is built separately (make px4_sitl_default in a PX4-Autopilot
+       checkout) and located either by PX4_ROOT or relative to this package. -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

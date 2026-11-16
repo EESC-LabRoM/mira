@@ -1,0 +1,27 @@
+collision:
+  front_m: 0.310
+  side_m: 0.320
+  height_m: 0.190
+
+lidar:
+  origin_m: [0.040, 0.0, 0.095]
+  rpy_deg: [0.0, -30.0, 180.0]
+  native_fov_deg: [-7.0, 52.0]
+
+cameras:
+  front:
+    origin_m: [0.177, 0.0, -0.0295]
+    rpy_deg: [0.0, 0.0, 0.0]
+  down:
+    origin_m: [0.00712, 0.0, -0.0375]
+    rpy_deg: [180.0, 85.04, 0.0]
+    hfov_deg: 65.6
+
+# probe_m: forward protrusion of the contact probe past origin_m at
+# wrist_contact_deg. Unmeasured, tune on the built arm: the collision half
+# depth is 0.310 m, so under 0.055 m the body reaches the disc before the tip.
+gripper:
+  origin_m: [0.260, 0.0, -0.100]
+  probe_m: 0.060
+  wrist_grasp_deg: 0.0
+  wrist_contact_deg: 90.0

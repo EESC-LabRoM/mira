@@ -1,0 +1,676 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="arena_world">
+
+    <!-- ========================================== -->
+    <!-- PLUGINS OBRIGATÓRIOS DO GAZEBO FORTRESS    -->
+    <!-- ========================================== -->
+    <plugin filename="libignition-gazebo-physics-system.so" name="ignition::gazebo::systems::Physics"></plugin>
+    <plugin filename="libignition-gazebo-user-commands-system.so" name="ignition::gazebo::systems::UserCommands"></plugin>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so" name="ignition::gazebo::systems::SceneBroadcaster"></plugin>
+    
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.5 0.5 0.5 1</background>
+      <shadows>true</shadows>
+      <grid>false</grid>
+    </scene>
+
+    <physics type="ode">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>500</real_time_update_rate>
+    </physics>
+    
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    
+    <model name="ground_floor">
+      <static>true</static>
+      <pose>0 0 -0.05 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <geometry>
+            <box>
+              <size>7 14 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ground_visual">
+          <geometry>
+            <box>
+              <size>7 14 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.35 0.35 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ========================================== -->
+    <!-- GERAÇÃO DOS PISOS HAWAII VIA ERB           -->
+    <!-- ========================================== -->
+
+    <!-- LINHA ESQUERDA (20 blocos) -->
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_0</name>
+      <pose>-2.25 -6.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_1</name>
+      <pose>-2.25 -6.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_2</name>
+      <pose>-2.25 -5.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_3</name>
+      <pose>-2.25 -5.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_4</name>
+      <pose>-2.25 -4.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_5</name>
+      <pose>-2.25 -4.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_6</name>
+      <pose>-2.25 -3.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_7</name>
+      <pose>-2.25 -3.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_8</name>
+      <pose>-2.25 -2.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_9</name>
+      <pose>-2.25 -2.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_10</name>
+      <pose>-2.25 -1.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_11</name>
+      <pose>-2.25 -1.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_12</name>
+      <pose>-2.25 -0.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_13</name>
+      <pose>-2.25 -0.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_14</name>
+      <pose>-2.25 0.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_15</name>
+      <pose>-2.25 0.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_16</name>
+      <pose>-2.25 1.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_17</name>
+      <pose>-2.25 1.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_18</name>
+      <pose>-2.25 2.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_19</name>
+      <pose>-2.25 2.75 0 0 0 0</pose>
+    </include>
+    
+
+    <!-- LINHA DO MEIO (40 blocos: 2 colunas x 20 linhas) -->
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_0_0</name>
+      <pose>-0.25 -6.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_0_1</name>
+      <pose>0.25 -6.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_1_0</name>
+      <pose>-0.25 -6.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_1_1</name>
+      <pose>0.25 -6.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_2_0</name>
+      <pose>-0.25 -5.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_2_1</name>
+      <pose>0.25 -5.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_3_0</name>
+      <pose>-0.25 -5.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_3_1</name>
+      <pose>0.25 -5.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_4_0</name>
+      <pose>-0.25 -4.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_4_1</name>
+      <pose>0.25 -4.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_5_0</name>
+      <pose>-0.25 -4.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_5_1</name>
+      <pose>0.25 -4.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_6_0</name>
+      <pose>-0.25 -3.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_6_1</name>
+      <pose>0.25 -3.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_7_0</name>
+      <pose>-0.25 -3.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_7_1</name>
+      <pose>0.25 -3.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_8_0</name>
+      <pose>-0.25 -2.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_8_1</name>
+      <pose>0.25 -2.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_9_0</name>
+      <pose>-0.25 -2.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_9_1</name>
+      <pose>0.25 -2.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_10_0</name>
+      <pose>-0.25 -1.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_10_1</name>
+      <pose>0.25 -1.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_11_0</name>
+      <pose>-0.25 -1.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_11_1</name>
+      <pose>0.25 -1.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_12_0</name>
+      <pose>-0.25 -0.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_12_1</name>
+      <pose>0.25 -0.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_13_0</name>
+      <pose>-0.25 -0.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_13_1</name>
+      <pose>0.25 -0.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_14_0</name>
+      <pose>-0.25 0.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_14_1</name>
+      <pose>0.25 0.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_15_0</name>
+      <pose>-0.25 0.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_15_1</name>
+      <pose>0.25 0.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_16_0</name>
+      <pose>-0.25 1.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_16_1</name>
+      <pose>0.25 1.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_17_0</name>
+      <pose>-0.25 1.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_17_1</name>
+      <pose>0.25 1.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_18_0</name>
+      <pose>-0.25 2.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_18_1</name>
+      <pose>0.25 2.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_19_0</name>
+      <pose>-0.25 2.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_19_1</name>
+      <pose>0.25 2.75 0 0 0 0</pose>
+    </include>
+    
+
+    <!-- LINHA DIREITA (20 blocos) -->
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_0</name>
+      <pose>2.25 -6.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_1</name>
+      <pose>2.25 -6.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_2</name>
+      <pose>2.25 -5.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_3</name>
+      <pose>2.25 -5.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_4</name>
+      <pose>2.25 -4.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_5</name>
+      <pose>2.25 -4.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_6</name>
+      <pose>2.25 -3.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_7</name>
+      <pose>2.25 -3.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_8</name>
+      <pose>2.25 -2.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_9</name>
+      <pose>2.25 -2.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_10</name>
+      <pose>2.25 -1.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_11</name>
+      <pose>2.25 -1.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_12</name>
+      <pose>2.25 -0.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_13</name>
+      <pose>2.25 -0.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_14</name>
+      <pose>2.25 0.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_15</name>
+      <pose>2.25 0.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_16</name>
+      <pose>2.25 1.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_17</name>
+      <pose>2.25 1.75 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_18</name>
+      <pose>2.25 2.25 0 0 0 0</pose>
+    </include>
+    
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_19</name>
+      <pose>2.25 2.75 0 0 0 0</pose>
+    </include>
+    
+
+    <!-- ========================================== -->
+    <!-- OBJETOS FIXOS ORIGINAIS                    -->
+    <!-- ========================================== -->
+
+    <include>
+      <uri>model://window</uri>
+      <name>window1</name>
+      <pose>0 -5.318 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://red_bar</uri>
+      <name>red_bar</name>
+      <pose>0 -4.268 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://blue_bar</uri>
+      <name>blue_bar1</name>
+      <pose>0 -3.248 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://blue_bar</uri>
+      <name>blue_bar2</name>
+      <pose>0 -2.248 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://tubes</uri>
+      <name>tubes</name>
+      <pose>0 -1.208 0 0 0 3.1416</pose>
+    </include> 
+
+    <include>
+      <uri>model://window</uri>
+      <name>window2</name>
+      <pose>0 0.918 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://takeoff</uri>
+      <name>takeoff</name>
+      <pose>-2.35 -6 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://land</uri>
+      <name>land</name>
+      <pose>2.30 -6 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://land</uri>
+      <name>reference_aruco1</name>
+      <pose>2.25 3 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://land</uri>
+      <name>reference_aruco2</name>
+      <pose>-2.25 3 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://dark_room</uri>
+      <name>dark_room</name>
+      <pose>-2.25 5.75 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://wind_blade</uri>
+      <name>wind_blade</name>
+      <pose>1.90 6.30 0 0 0 3.1416</pose>
+    </include>
+    
+    <!-- Four dolls on the dark-room floor: one cannot tell a working counter
+         from a stuck one. Room interior is x -3.47..-1.02, y 4.52..6.97. -->
+    <include>
+      <uri>model://doll</uri>
+      <name>doll</name>
+      <pose>-2 5 0 1.5708 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://doll</uri>
+      <name>doll2</name>
+      <pose>-2.9 6.2 0 1.5708 0 0.6</pose>
+    </include>
+
+    <include>
+      <uri>model://doll</uri>
+      <name>doll3</name>
+      <pose>-1.6 5.6 0 1.5708 0 -1.2</pose>
+    </include>
+
+    <include>
+      <uri>model://doll</uri>
+      <name>doll4</name>
+      <pose>-1.35 6.5 0 1.5708 0 2.5</pose>
+    </include>
+
+    <include>
+      <uri>model://box_black</uri>
+      <name>box1</name>
+      <pose>0 2 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://box_black</uri>
+      <name>box2</name>
+      <pose>0.5 2.3 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://box_black</uri>
+      <name>box3</name>
+      <pose>-0.5 2.7 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://hot_patch</uri>
+      <name>hot_patch</name>
+      <pose>-0.5 2.7 0 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

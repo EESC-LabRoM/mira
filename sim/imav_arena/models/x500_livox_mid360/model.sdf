@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="x500_livox_mid360">
+
+    <self_collide>false</self_collide>
+
+    <include merge="true">
+      <uri>model://x500</uri>
+    </include>
+
+    <include merge="true">
+      <uri>model://livox_mid360</uri>
+      <pose relative_to="base_link">0.0 0 0.05 0 0 0</pose>
+    </include>
+
+    <joint name="livox_mid360_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>laser_link</child>
+    </joint>
+
+    <include merge='true'>
+      <uri>model://mono_cam</uri>
+      <pose>.12 .03 .245 0 0 0</pose>
+    </include>
+    <joint name="front_camera_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>camera_link</child>
+      <pose relative_to="base_link">.12 .03 .242 0 0 0</pose>
+    </joint> 
+
+    <include>
+      <uri>model://mono_cam</uri>
+      <pose>0 0 .203 0 1.5707 0</pose>
+      <name>mono_cam_down</name>
+    </include>
+    <joint name="down_camera_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>mono_cam_down::camera_link</child>
+      <pose relative_to="base_link">0 0 0 0 1.5707 0</pose>
+    </joint> 
+  </model>
+</sdf>

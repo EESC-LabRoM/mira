@@ -1,0 +1,360 @@
+<?xml version="1.0"?>
+<robot name="mira">
+  <material name="carbon"><color rgba="0.04 0.04 0.045 1"/></material>
+  <material name="steel"><color rgba="0.62 0.64 0.66 1"/></material>
+  <material name="motor"><color rgba="0.78 0.78 0.8 1"/></material>
+  <material name="print_white"><color rgba="0.93 0.93 0.91 1"/></material>
+  <material name="module_grey"><color rgba="0.3 0.3 0.32 1"/></material>
+  <material name="battery_grey"><color rgba="0.16 0.16 0.18 1"/></material>
+  <material name="board"><color rgba="0.08 0.22 0.14 1"/></material>
+  <material name="prop_red"><color rgba="0.85 0.05 0.05 1"/></material>
+  <material name="lidar_black"><color rgba="0.08 0.08 0.08 1"/></material>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.005894 0.000325 0.015663" rpy="0 0 0"/>
+      <mass value="0.829"/>
+      <inertia ixx="2.371e-03" ixy="-8.788e-05" ixz="2.862e-04" iyy="5.889e-03" iyz="-4.461e-07" izz="7.397e-03"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/frame.stl"/></geometry>
+      <material name="carbon"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/guard.stl"/></geometry>
+      <material name="carbon"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/spacers.stl"/></geometry>
+      <material name="steel"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/motors.stl"/></geometry>
+      <material name="motor"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/supports.stl"/></geometry>
+      <material name="print_white"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/jetson.stl"/></geometry>
+      <material name="module_grey"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/battery.stl"/></geometry>
+      <material name="battery_grey"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/realsense.stl"/></geometry>
+      <material name="module_grey"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/electronics.stl"/></geometry>
+      <material name="board"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0034 0 0.0191" rpy="0 0 0"/>
+      <geometry><box size="0.329 0.294 0.118"/></geometry>
+    </collision>
+  </link>
+  <link name="rotor_0">
+    <inertial>
+      <origin xyz="0 0 -0.00136" rpy="0 0 0"/>
+      <mass value="0.0045"/>
+      <inertia ixx="1.4954e-06" ixy="0" ixz="0" iyy="1.4954e-06" iyz="0" izz="2.932e-06"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/prop_0.stl"/></geometry>
+      <material name="prop_red"/>
+    </visual>
+  </link>
+  <joint name="rotor_0_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rotor_0"/>
+    <origin xyz="0.0909 -0.07 -0.0163" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <link name="rotor_1">
+    <inertial>
+      <origin xyz="0 0 -0.00136" rpy="0 0 0"/>
+      <mass value="0.0045"/>
+      <inertia ixx="1.4954e-06" ixy="0" ixz="0" iyy="1.4954e-06" iyz="0" izz="2.932e-06"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/prop_1.stl"/></geometry>
+      <material name="prop_red"/>
+    </visual>
+  </link>
+  <joint name="rotor_1_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rotor_1"/>
+    <origin xyz="-0.0841 0.07 -0.0163" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <link name="rotor_2">
+    <inertial>
+      <origin xyz="0 0 -0.00136" rpy="0 0 0"/>
+      <mass value="0.0045"/>
+      <inertia ixx="1.4954e-06" ixy="0" ixz="0" iyy="1.4954e-06" iyz="0" izz="2.932e-06"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/prop_2.stl"/></geometry>
+      <material name="prop_red"/>
+    </visual>
+  </link>
+  <joint name="rotor_2_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rotor_2"/>
+    <origin xyz="0.0909 0.07 -0.0163" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <link name="rotor_3">
+    <inertial>
+      <origin xyz="0 0 -0.00136" rpy="0 0 0"/>
+      <mass value="0.0045"/>
+      <inertia ixx="1.4954e-06" ixy="0" ixz="0" iyy="1.4954e-06" iyz="0" izz="2.932e-06"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="package://mira_description/meshes/prop_3.stl"/></geometry>
+      <material name="prop_red"/>
+    </visual>
+  </link>
+  <joint name="rotor_3_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rotor_3"/>
+    <origin xyz="-0.0841 -0.07 -0.0163" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <link name="imu_link"/>
+  <joint name="imu_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0 0 -0.017" rpy="0 0 0"/>
+      <mass value="0.265"/>
+      <inertia ixx="1.32e-04" ixy="0" ixz="0" iyy="1.32e-04" iyz="0" izz="1.40e-04"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.017" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0325" length="0.06"/></geometry>
+      <material name="lidar_black"/>
+    </visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.04 0 0.095" rpy="0 -0.5235987756 3.1415926536"/>
+  </joint>
+
+  <link name="front_camera_link"/>
+  <joint name="front_camera_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_camera_link"/>
+    <origin xyz="0.177 0 -0.0295" rpy="0 0 0"/>
+  </joint>
+  <link name="front_camera_optical_frame"/>
+  <joint name="front_camera_optical_frame_joint" type="fixed">
+    <parent link="front_camera_link"/>
+    <child link="front_camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5707963268 0 -1.5707963268"/>
+  </joint>
+
+  <link name="down_camera_link"/>
+  <joint name="down_camera_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="down_camera_link"/>
+    <origin xyz="0.00712 0 -0.0375" rpy="3.1415926536 1.4842279959 0"/>
+  </joint>
+  <link name="down_camera_optical_frame"/>
+  <joint name="down_camera_optical_frame_joint" type="fixed">
+    <parent link="down_camera_link"/>
+    <child link="down_camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5707963268 0 -1.5707963268"/>
+  </joint>
+
+  <link name="thermal_cam_link"/>
+  <joint name="thermal_cam_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="thermal_cam_link"/>
+    <origin xyz="0.01339 0.00843 -0.0375" rpy="3.1415926536 1.4842279959 -1.5707963268"/>
+  </joint>
+  <link name="thermal_cam_optical_frame"/>
+  <joint name="thermal_cam_optical_frame_joint" type="fixed">
+    <parent link="thermal_cam_link"/>
+    <child link="thermal_cam_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5707963268 0 -1.5707963268"/>
+  </joint>
+
+  <link name="cone_release"/>
+  <joint name="cone_release_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="cone_release"/>
+    <origin xyz="-0.184782 0 -0.0346" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>0</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>1</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>2</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>3</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+  </gazebo>
+
+  <gazebo reference="base_link">
+    <sensor name="imu_sensor" type="imu">
+      <gz_frame_id>base_link</gz_frame_id>
+      <always_on>1</always_on>
+      <update_rate>250</update_rate>
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><mean>0.0</mean><stddev>0.0008726646</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0.0</mean><stddev>0.0008726646</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0.0</mean><stddev>0.0008726646</stddev></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0.0</mean><stddev>0.00637</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0.0</mean><stddev>0.00637</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0.0</mean><stddev>0.00686</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+    <sensor name="magnetometer_sensor" type="magnetometer">
+      <gz_frame_id>base_link</gz_frame_id>
+      <always_on>1</always_on>
+      <update_rate>100</update_rate>
+      <magnetometer>
+        <x><noise type="gaussian"><stddev>0.0001</stddev></noise></x>
+        <y><noise type="gaussian"><stddev>0.0001</stddev></noise></y>
+        <z><noise type="gaussian"><stddev>0.0001</stddev></noise></z>
+      </magnetometer>
+    </sensor>
+    <sensor name="air_pressure_sensor" type="air_pressure">
+      <gz_frame_id>base_link</gz_frame_id>
+      <always_on>1</always_on>
+      <update_rate>50</update_rate>
+      <air_pressure>
+        <pressure><noise type="gaussian"><mean>0</mean><stddev>3</stddev></noise></pressure>
+      </air_pressure>
+    </sensor>
+    <sensor name="navsat_sensor" type="navsat">
+      <gz_frame_id>base_link</gz_frame_id>
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="lidar_link">
+    <sensor name="gpu_lidar" type="gpu_lidar">
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <topic>scan/points</topic>
+      <always_on>1</always_on>
+      <update_rate>10</update_rate>
+      <visualize>true</visualize>
+      <ray>
+        <scan>
+          <horizontal><samples>720</samples><resolution>1</resolution><min_angle>-3.14156</min_angle><max_angle>3.14156</max_angle></horizontal>
+          <vertical><samples>40</samples><resolution>1</resolution><min_angle>-0.12217</min_angle><max_angle>0.90758</max_angle></vertical>
+        </scan>
+        <range><min>0.1</min><max>40.0</max><resolution>0.01</resolution></range>
+      </ray>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="front_camera_link">
+    <sensor name="front_camera" type="camera">
+      <gz_frame_id>front_camera_optical_frame</gz_frame_id>
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <visualize>true</visualize>
+      <camera>
+        <horizontal_fov>0.9484</horizontal_fov>
+        <image><width>640</width><height>480</height></image>
+        <clip><near>0.1</near><far>100</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="down_camera_link">
+    <sensor name="down_camera" type="camera">
+      <gz_frame_id>down_camera_optical_frame</gz_frame_id>
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <visualize>true</visualize>
+      <camera>
+        <horizontal_fov>1.1452</horizontal_fov>
+        <image><width>820</width><height>616</height></image>
+        <clip><near>0.1</near><far>100</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+</robot>

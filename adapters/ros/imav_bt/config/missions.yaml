@@ -1,0 +1,72 @@
+missions:
+  mission1:
+    enabled: true
+    maneuver_backend: traj_gen
+    deadline_s: 240.0
+    attempts: 1
+    steps: {}
+
+  mission2:
+    enabled: true
+    maneuver_backend: traj_gen
+    deadline_s: 180.0
+    maneuver_deadline_s: 90.0
+    attempts: 1
+    red_windows: false
+    # The tree is blocked while SAM 3 resolves the whole sweep.
+    count_deadline_s: 120.0
+    steps: {}
+
+  mission3:
+    enabled: true
+    maneuver_backend: px4
+    payload_backend: service
+    deadline_s: 150.0
+    attempts: 1
+    survey_alt_m: 3.0
+    survey_offset_m: 0.35
+    inspect_alt_m: 1.4
+    drop_alt_m: 0.45
+    drop_tolerance_m: 0.10
+    drop_z_tolerance_m: 0.08
+    drop_speed_tolerance_mps: 0.20
+    drop_stable_samples: 3
+    drop_settle_s: 1.5
+    drop_deadline_s: 15.0
+    max_boxes: 3
+    survey_samples: 2
+    survey_max_spread_m: 0.35
+    settle_s: 1.0
+    clear_back_m: 1.0
+    clear_alt_m: 1.72
+    # Hot box found -> wait hot_box_pause_s -> centre over it -> blink for
+    # blink_s while hovering -> descend.
+    hot_box_pause_s: 1.0
+    blink_s: 3.0
+    goto_deadline_s: 45.0
+    latch_deadline_s: 10.0
+    detect_deadline_s: 12.0
+    arrival_tolerance_m: 0.25
+    min_confidence: 1.0
+    association_distance_m: 0.45
+    state_pause_s: 1.0
+    steps: {}
+
+  mission4:
+    enabled: true
+    backend: live
+    deadline_s: 240.0
+    shots: 2
+    standoff_m: 0.30
+    tip_m: 0.10
+    disc_m: [1.288625, -1.284, 0.929]
+    disc_diameter_m: 0.080
+    # Copper disk on the pole ahead of the start, 0.50 m above the floor
+    # (rulebook); the floor is 0.074 m below odom (dense LiDAR, 2026-09-23 bag).
+    pickup_disc_m: [0.920, -0.006, 0.426]
+    steps: {}
+
+landing:
+  precision: true
+  maneuver_deadline_s: 90.0
+  steps: {}

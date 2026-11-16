@@ -1,0 +1,31 @@
+%YAML:1.0
+---
+airframe_version: mira
+camera_name: front_camera
+image_width: 640
+image_height: 480
+distortion_model: plumb_bob
+distortion_coefficients:
+   rows: 1
+   cols: 5
+   data: [0.114879, -0.147298, -0.006198, -0.006481, 0.000000]
+camera_matrix:
+   rows: 3
+   cols: 3
+   data: [623.44714, 0.0, 251.92527, 0.0, 621.89115, 245.19095, 0.0, 0.0, 1.0]
+rectification_matrix:
+   rows: 3
+   cols: 3
+   data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+projection_matrix:
+   rows: 3
+   cols: 4
+   data: [636.88069, 0.0, 248.4494, 0.0, 0.0, 638.25467, 242.95906, 0.0, 0.0, 0.0, 1.0, 0.0]
+base_link_T_camera_link: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [1.0, 0.0, 0.0, 0.177,
+          0.0, 1.0, 0.0, 0.0,
+          0.0, 0.0, 1.0, -0.0295,
+          0.0, 0.0, 0.0, 1.0]

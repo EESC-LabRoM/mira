@@ -1,0 +1,16 @@
+%YAML:1.0
+---
+tubes:
+  rows: 2
+  cols: 3
+  data: [0, 86, 117, 28, 253, 255]
+
+blue_window:
+  rows: 2
+  cols: 3
+  data: [100, 49, 67, 122, 200, 219]
+
+red_window:
+  rows: 2
+  cols: 3
+  data: [0, 96, 145, 82, 193, 224]

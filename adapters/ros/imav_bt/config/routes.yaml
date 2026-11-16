@@ -1,0 +1,64 @@
+routes:
+  mission2_face:
+    heading: [0.0, 1.0]
+    v_max: 0.5
+    a_max: 0.8
+    waypoints:
+      - position: [-2.235, 3.00, 1.72]
+        velocity: [0.0, 0.0, 0.0]
+
+  mission2_enter:
+    heading: [0.0, 1.0]
+    v_max: 0.2
+    a_max: 0.3
+    waypoints:
+      - position: [-2.155, 4.00, 1.72]
+        velocity: [0.0, 0.2, 0.0]
+      - position: [-2.105, 5.25, 1.72]
+        velocity: [0.0, 0.0, 0.0]
+
+  mission2_right:
+    heading: [0.0, 1.0]
+    v_max: 0.2
+    a_max: 0.3
+    waypoints:
+      - position: [-0.659000, 5.074000, 1.72]
+        velocity: [0.0, 0.0, 0.0]
+      - position: [-0.556000, 6.312000, 1.72]
+        velocity: [0.0, 0.0, 0.0]
+
+  mission2_left:
+    heading: [0.0, 1.0]
+    v_max: 0.2
+    a_max: 0.3
+    waypoints:
+      - position: [-1.823000, 6.412000, 1.72]
+        velocity: [0.0, 0.0, 0.0]
+      - position: [-2.105, 5.25, 1.72]
+        velocity: [0.0, 0.0, 0.0]
+
+  mission2_exit:
+    heading: [0.0, 1.0]
+    v_max: 0.2
+    a_max: 0.3
+    waypoints:
+      - position: [-2.165, 3.90, 1.72]
+        velocity: [0.0, 0.0, 0.0]
+
+  landing_approach:
+    heading: [0.0, 1.0]
+    v_max: 0.9
+    a_max: 1.0
+    waypoints:
+      - position: [2.26, 2.0, 1.50]
+        velocity: [0.0, 0.0, 0.0]
+      - position: [2.26, -5.20, 1.20]
+        velocity: [0.0, -0.5, 0.0]
+      - position: [2.26, -5.70, 0.80]
+        velocity: [0.0, -0.2, 0.0]
+        v_max: 0.5
+        a_max: 0.5
+      - position: [2.26, -6.07, 0.60]
+        velocity: [0.0, 0.0, 0.0]
+        v_max: 0.2
+        a_max: 0.3

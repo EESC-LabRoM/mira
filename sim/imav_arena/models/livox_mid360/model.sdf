@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version='1.8'>
+  <model name="livox_mid360">
+    <!-- Link Principal com o Visual do Mesh -->
+    <link name="laser_link">
+      <inertial>
+        <mass>0.2</mass> <!-- Peso aproximado do sensor -->
+        <inertia>
+          <ixx>0.0001</ixx> <iyy>0.0001</iyy> <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+
+    <visual name="visual">
+      <pose>0 0 0 1.5707 0 3.14159</pose>
+      <geometry>
+        <box>
+          <size>0.05 0.05 0.05</size>
+        </box>
+      </geometry>
+      <material>
+        <ambient>0.1 0.1 0.1 1</ambient>
+        <diffuse>0.1 0.1 0.1 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+
+    <!-- Modelo 3D
+      <visual name="visual">
+        <pose>0 0 0 1.5707 0 3.14159</pose>
+        <geometry>
+          <mesh>
+            <uri>model://livox_mid360/meshes/mid-360-asm.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry> 
+      </visual> -->
+
+    <!-- Colisao 
+      <collision name="collision">
+        <pose>0 0 0 1.5707 0 3.14159</pose>
+        <geometry>
+          <mesh>
+            <uri>model://livox_mid360/meshes/mid-360-asm.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+      </collision> -->
+
+      <sensor name="gpu_lidar" type="gpu_lidar">
+        <pose>0 0 0 0 0 0</pose>
+        <topic>scan/points</topic>
+        <update_rate>10</update_rate>
+        <gz_frame_id>laser_link</gz_frame_id> 
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>720</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14156</min_angle>
+              <max_angle>3.14156</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>40</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0.9774</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>40.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <!-- Adiciona ruido 
+          <noise> 
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.001</stddev>
+          </noise> -->
+        </ray>
+        <always_on>1</always_on>
+        <visualize>true</visualize>
+      </sensor>
+    </link>
+
+    <link name="imu_link">
+      <sensor name="imu_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <visualize>true</visualize>
+        <topic>imu</topic>
+        <gz_frame_id>imu_link</gz_frame_id> 
+      </sensor>
+    </link>
+
+    <joint name="laser_imu_joint" type="fixed">
+      <parent>laser_link</parent>
+      <child>imu_link</child>
+      <pose>0 0 0 0 0 0</pose>
+    </joint>
+  </model>
+</sdf>

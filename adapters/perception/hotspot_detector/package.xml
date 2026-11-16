@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>hotspot_detector</name>
+  <version>0.1.0</version>
+  <description>
+    Locates the crates under the drone with SAM3 and solves each lid's pose
+    from its known size, then reads each lid in the MLX90640 array, so
+    Mission 3 has world points to visit and a hot box to drop the cone into.
+
+    Publishes the scored frame on ~/debug and the crate cells on the array's
+    grid on ~/mask while anyone is subscribed, which is how the projection
+    gets checked in the arena.
+  </description>
+
+  <maintainer email="marcotayar@gmail.com">Marco Tayar</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>imav_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>camera_publisher</exec_depend>
+  <exec_depend>thermal_cam</exec_depend>
+  <exec_depend>imav_bt</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,10 @@
+/sysid/logs_csv
+.vscode/settings.json
+
+/**/*.gif
+/**/*.png
+/**/*.ulg
+/**/*.mp4
+/**/*.csv
+/**/*.tar.gz
+/mav.*

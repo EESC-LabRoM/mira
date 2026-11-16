@@ -1,0 +1,96 @@
+<?xml version='1.0'?>
+<sdf version='1.6'>
+  <model name='tubes'>
+
+    <static>true</static>
+
+    <link name='link'>
+
+      <collision name='post_a_collision'>
+        <pose>-0.5 0 1.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.05</radius><length>2.0</length></cylinder>
+        </geometry>
+      </collision>
+      <visual name='post_a_visual'>
+        <pose>-0.5 0 1.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.05</radius><length>2.0</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.55 0.05 0.05 1</ambient>
+          <diffuse>0.65 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <collision name='post_b_collision'>
+        <pose>0 -0.866 1.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.05</radius><length>2.0</length></cylinder>
+        </geometry>
+      </collision>
+      <visual name='post_b_visual'>
+        <pose>0 -0.866 1.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.05</radius><length>2.0</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.55 0.05 0.05 1</ambient>
+          <diffuse>0.65 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <collision name='post_c_collision'>
+        <pose>0.5 0 1.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.05</radius><length>2.0</length></cylinder>
+        </geometry>
+      </collision>
+      <visual name='post_c_visual'>
+        <pose>0.5 0 1.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.05</radius><length>2.0</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.55 0.05 0.05 1</ambient>
+          <diffuse>0.65 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <collision name='bar1_collision'>
+        <pose>0 0 0.461 0 1.5708 0</pose>
+        <geometry>
+          <cylinder><radius>0.05</radius><length>1.0</length></cylinder>
+        </geometry>
+      </collision>
+      <visual name='bar1_visual'>
+        <pose>0 0 0.461 0 1.5708 0</pose>
+        <geometry>
+          <cylinder><radius>0.05</radius><length>1.0</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.55 0.05 0.05 1</ambient>
+          <diffuse>0.65 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <collision name='diagonal_collision'>
+        <pose>0 0 1.461 0 0.7854 0</pose>
+        <geometry>
+          <cylinder><radius>0.05</radius><length>1.41421</length></cylinder>
+        </geometry>
+      </collision>
+      <visual name='diagonal_visual'>
+        <pose>0 0 1.461 0 0.7854 0</pose>
+        <geometry>
+          <cylinder><radius>0.05</radius><length>1.41421</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.55 0.05 0.05 1</ambient>
+          <diffuse>0.65 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>

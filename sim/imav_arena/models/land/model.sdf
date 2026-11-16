@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="land">
+    <static>true</static>
+
+    <link name='land_link'>
+      
+      <collision name='collision'>
+        <geometry>
+          <box>
+            <size>0.8 0.8 0.02</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.8 0.8 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.27 0.07 1</ambient>
+          <diffuse>0.54 0.27 0.07 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name='visual_texture'>
+        <pose>0 0 0.0105 0 0 0</pose> 
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.8 0.8</size> 
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://land/materials/textures/aruco1.png</albedo_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>

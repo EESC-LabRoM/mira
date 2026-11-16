@@ -1,0 +1,6 @@
+string maneuver_id
+---
+string detail
+---
+string phase
+float32 progress

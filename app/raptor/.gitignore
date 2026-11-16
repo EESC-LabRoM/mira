@@ -1,0 +1,6 @@
+/**/__pycache__
+/**/*.log
+/cache
+/mav*
+/*.csv
+/**/.DS_Store

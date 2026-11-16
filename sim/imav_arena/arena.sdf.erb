@@ -1,0 +1,205 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="arena_world">
+
+    <!-- ========================================== -->
+    <!-- PLUGINS OBRIGATÓRIOS DO GAZEBO FORTRESS    -->
+    <!-- ========================================== -->
+    <plugin filename="libignition-gazebo-physics-system.so" name="ignition::gazebo::systems::Physics"></plugin>
+    <plugin filename="libignition-gazebo-user-commands-system.so" name="ignition::gazebo::systems::UserCommands"></plugin>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so" name="ignition::gazebo::systems::SceneBroadcaster"></plugin>
+    
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.5 0.5 0.5 1</background>
+      <shadows>true</shadows>
+      <grid>false</grid>
+    </scene>
+
+    <physics type="ode">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>500</real_time_update_rate>
+    </physics>
+    
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    
+    <model name="ground_floor">
+      <static>true</static>
+      <pose>0 0 -0.05 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <geometry>
+            <box>
+              <size>7 14 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ground_visual">
+          <geometry>
+            <box>
+              <size>7 14 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.35 0.35 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ========================================== -->
+    <!-- GERAÇÃO DOS PISOS HAWAII VIA ERB           -->
+    <!-- ========================================== -->
+
+    <!-- LINHA ESQUERDA (20 blocos) -->
+    <% 20.times do |row|
+         y = -6.75 + (row * 0.5)
+         x = -2.25
+    %>
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_l_<%= row %></name>
+      <pose><%= x %> <%= y %> 0 0 0 0</pose>
+    </include>
+    <% end %>
+
+    <!-- LINHA DO MEIO (40 blocos: 2 colunas x 20 linhas) -->
+    <% 20.times do |row|
+         y = -6.75 + (row * 0.5)
+         2.times do |col|
+           x = (col == 0) ? -0.25 : 0.25
+    %>
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_m_<%= row %>_<%= col %></name>
+      <pose><%= x %> <%= y %> 0 0 0 0</pose>
+    </include>
+    <%   end
+       end %>
+
+    <!-- LINHA DIREITA (20 blocos) -->
+    <% 20.times do |row|
+         y = -6.75 + (row * 0.5)
+         x = 2.25
+    %>
+    <include>
+      <uri>model://hawaii_floor</uri>
+      <name>hawaii_line_r_<%= row %></name>
+      <pose><%= x %> <%= y %> 0 0 0 0</pose>
+    </include>
+    <% end %>
+
+    <!-- ========================================== -->
+    <!-- OBJETOS FIXOS ORIGINAIS                    -->
+    <!-- ========================================== -->
+
+    <include>
+      <uri>model://window</uri>
+      <name>window1</name>
+      <pose>0 -5.318 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://red_bar</uri>
+      <name>red_bar</name>
+      <pose>0 -4.268 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://blue_bar</uri>
+      <name>blue_bar1</name>
+      <pose>0 -3.248 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://blue_bar</uri>
+      <name>blue_bar2</name>
+      <pose>0 -2.248 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://tubes</uri>
+      <name>tubes</name>
+      <pose>0 -1.208 0 0 0 3.1416</pose>
+    </include> 
+
+    <include>
+      <uri>model://window</uri>
+      <name>window2</name>
+      <pose>0 0.918 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://takeoff</uri>
+      <name>takeoff</name>
+      <pose>-2.35 -6 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://land</uri>
+      <name>land</name>
+      <pose>2.30 -6 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://land</uri>
+      <name>reference_aruco1</name>
+      <pose>2.25 3 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://land</uri>
+      <name>reference_aruco2</name>
+      <pose>-2.25 3 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://dark_room</uri>
+      <name>dark_room</name>
+      <pose>-2.25 5.75 0 0 0 0</pose>
+    </include> 
+
+    <include>
+      <uri>model://wind_blade</uri>
+      <name>wind_blade</name>
+      <pose>1.90 6.30 0 0 0 3.1416</pose>
+    </include>
+    
+    <include>
+      <uri>model://doll</uri>
+      <name>doll</name>
+      <pose>-2 5 0 1.5708 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://box_black</uri>
+      <name>box1</name>
+      <pose>0 2 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://box_black</uri>
+      <name>box2</name>
+      <pose>0.5 2.3 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://box_black</uri>
+      <name>box3</name>
+      <pose>-0.5 2.7 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://hot_patch</uri>
+      <name>hot_patch</name>
+      <pose>-0.5 2.7 0 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

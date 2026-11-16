@@ -1,0 +1,84 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="box">
+    
+    <static>true</static>
+    
+    <link name="link_caixa">
+
+      <visual name="v_base">
+        <pose>0 0 0.005 0 0 0</pose>
+        <geometry><box><size>0.396 0.278 0.01</size></box></geometry>
+        <material>
+          <ambient>0.6 0.6 0.6 1</ambient>
+          <diffuse>0.6 0.6 0.6 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_base">
+        <pose>0 0 0.005 0 0 0</pose>
+        <geometry><box><size>0.396 0.278 0.01</size></box></geometry>
+      </collision>
+
+
+      <visual name="v_frente">
+        <pose>0 0.134 0.071 0 0 0</pose>
+        <geometry><box><size>0.396 0.01 0.122</size></box></geometry>
+        <material>
+          <ambient>0.6 0.6 0.6 1</ambient>
+          <diffuse>0.6 0.6 0.6 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_frente">
+        <pose>0 0.134 0.071 0 0 0</pose>
+        <geometry><box><size>0.396 0.01 0.122</size></box></geometry>
+      </collision>
+
+      <visual name="v_tras">
+        <pose>0 -0.134 0.071 0 0 0</pose>
+        <geometry><box><size>0.396 0.01 0.122</size></box></geometry>
+        <material>
+          <ambient>0.6 0.6 0.6 1</ambient>
+          <diffuse>0.6 0.6 0.6 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_tras">
+        <pose>0 -0.134 0.071 0 0 0</pose>
+        <geometry><box><size>0.396 0.01 0.122</size></box></geometry>
+      </collision>
+
+
+      <visual name="v_direita">
+        <pose>0.193 0 0.071 0 0 0</pose>
+        <geometry><box><size>0.01 0.258 0.122</size></box></geometry>
+        <material>
+          <ambient>0.6 0.6 0.6 1</ambient>
+          <diffuse>0.6 0.6 0.6 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_direita">
+        <pose>0.193 0 0.071 0 0 0</pose>
+        <geometry><box><size>0.01 0.258 0.122</size></box></geometry>
+      </collision>
+
+ 
+      <visual name="v_esquerda">
+        <pose>-0.193 0 0.071 0 0 0</pose>
+        <geometry><box><size>0.01 0.258 0.122</size></box></geometry>
+        <material>
+          <ambient>0.6 0.6 0.6 1</ambient>
+          <diffuse>0.6 0.6 0.6 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_esquerda">
+        <pose>-0.193 0 0.071 0 0 0</pose>
+        <geometry><box><size>0.01 0.258 0.122</size></box></geometry>
+      </collision>
+
+    </link>
+  </model>
+</sdf>

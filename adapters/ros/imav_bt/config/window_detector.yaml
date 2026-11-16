@@ -1,0 +1,15 @@
+# Tunables for imav_bt.window_detector. Overridable via the window_detector
+# node's `config_dir` parameter, same as bt_engine's bt.yaml/arena.yaml.
+
+# Network input is letterboxed to this square size before inference.
+input_size: 320
+
+# Cached TensorRT engines survive across runs so we don't pay the ~1min build
+# cost every time the detector node starts.
+trt_cache_dir: "~/.cache/raptor/trt_engines"
+
+# Physical (width, height) in meters of each detected class, used by
+# solve_translation's PnP model. Keys match the YOLO class ids.
+window_sizes:
+  0: [0.6, 0.5]  # blue_window
+  1: [0.4, 0.4]

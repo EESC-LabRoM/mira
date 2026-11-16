@@ -1,0 +1,31 @@
+%YAML:1.0
+---
+airframe_version: mira
+camera_name: down_camera
+image_width: 1640
+image_height: 1232
+distortion_model: plumb_bob
+distortion_coefficients:
+   rows: 1
+   cols: 5
+   data: [0.10592240959382099, -0.2082905045981795, 0.0020020883388380873, -0.00026153120604616484, 0.0]
+camera_matrix:
+   rows: 3
+   cols: 3
+   data: [1272.0449910506923, 0.0, 809.2431823919745, 0.0, 1291.261738026186, 645.0780533559927, 0.0, 0.0, 1.0]
+rectification_matrix:
+   rows: 3
+   cols: 3
+   data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+projection_matrix:
+   rows: 3
+   cols: 4
+   data: [1282.661507423554, 0.0, 808.2489766377494, 0.0, 0.0, 1308.412140488868, 646.8716116090304, 0.0, 0.0, 0.0, 1.0, 0.0]
+base_link_T_camera_link: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [0.0864602465, 0.0, -0.9962553015, 0.00712,
+          0.0, -1.0, 0.0, 0.0,
+          -0.9962553015, 0.0, -0.0864602465, -0.0375,
+          0.0, 0.0, 0.0, 1.0]

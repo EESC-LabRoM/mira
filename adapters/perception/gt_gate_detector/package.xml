@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>gt_gate_detector</name>
+  <version>0.1.0</version>
+  <description>
+    Ground-truth gate detections with a configurable noise model, so the
+    corrector, the trajectory and the mission tree can be exercised before any
+    real perception exists.
+
+    Publishes two streams because the real stack has two and they fail
+    differently: a vision stream degraded by noise, dropout, outliers and
+    latency, and a lidar presence stream gated only by the sensor's field of
+    view. Real perception replaces either one by publishing the same message on
+    the same topic.
+
+    Complements imav_bt's mock_arena, which fakes the drone, the battery and the
+    planner handshake. Run both.
+  </description>
+
+  <maintainer email="marcotayar@gmail.com">Marco Tayar</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>imav_msgs</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <!-- airframe.yaml: the lidar band must match the model's mount tilt. -->
+  <exec_depend>imav_arena</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

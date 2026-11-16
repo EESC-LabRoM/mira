@@ -1,0 +1,57 @@
+%YAML:1.0
+---
+# thermal_config.yaml - MLX90640 thermal camera runtime configuration.
+#
+# Units in both the key suffix and the comment. The camera mount lives in
+# Data/calibration_thermal_<airframe_version>.yaml, not here.
+
+########################################################################
+# Airframe
+########################################################################
+
+# Selects Data/calibration_thermal_<airframe_version>.yaml for the camera mount.
+airframe_version: "mira"
+
+# Frame prefix: TF publishes <camera_name>_link and <camera_name>_optical_frame,
+# and images are stamped in <camera_name>_optical_frame.
+camera_name: "thermal_cam"
+
+########################################################################
+# Sensor
+########################################################################
+
+# I2C bus. Empty probes every /dev/i2c-* for i2c_address and uses the first
+# that answers (Orin Nano devkit: /dev/i2c-7; Leetop 603: /dev/i2c-1).
+i2c_device: ""
+i2c_address: 51                                # MLX90640 7-bit address, 51 = 0x33
+
+# Register refresh rate. One published frame needs two subpages, so the
+# published rate is half of this. 4 Hz is safe on a 100 kHz bus; 8 or 16 need
+# a 400 kHz bus.
+refresh_rate_hz: 4                             # (hz) 0.5 | 1 | 2 | 4 | 8 | 16 | 32
+
+# Temperature compensation.
+emissivity: 0.95                               # 0.95 most non-metallic surfaces; lower for bare metal
+reflected_temp_offset_c: 8.0                   # (degC) reflected temp = sensor ambient - this
+
+########################################################################
+# Hotspot detection (log only)
+########################################################################
+
+hot_threshold_c: 40.0                          # (degC) pixels at or above this count as hot
+min_hot_px: 3                                  # (px) hot pixel count that logs ALARM; rejects single-pixel noise
+
+########################################################################
+# Visualization
+########################################################################
+
+# Frame in degC, 32FC1. What the hotspot detector scores the crates on; the
+# viz scale below clips, and the white point sits on the source temperature.
+raw_topic: "/thermal/image"
+
+# mono8 image on a fixed temperature scale: viz_min_c maps to 0 and viz_max_c
+# to 255, clipped outside. Fixed rather than per-frame min-max: a flat scene
+# spans ~2 degC, about the sensor's pixel noise, and stretching that is static.
+viz_topic: "/thermal/image_viz"
+viz_min_c: 20.0                                # (degC) black
+viz_max_c: 80.0                                # (degC) white, the rulebook source

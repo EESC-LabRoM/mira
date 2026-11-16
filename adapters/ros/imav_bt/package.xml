@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>imav_bt</name>
+  <version>0.1.0</version>
+  <description>
+    Behavior-tree mission controller and Mission 1 trajectory generator for the
+    IMAV 2026 indoor competition.
+
+    Provides the decision-making layer above the controller: which mission runs, in
+    what order, when to give up on a sub-objective, and when to abort the flight.
+    It also carries the named-maneuver trajectory node the tree drives through
+    /traj_gen/run_maneuver. The per-mission logic is filled in by the team.
+  </description>
+
+  <maintainer email="pedrorabelosaraiva0@gmail.com">VLNontheFly</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>imav_msgs</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>quadrotor_msgs</exec_depend>
+  <exec_depend>px4_msgs</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python-pymavlink</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <!-- payload_node's gpio backend: servo release + hot-spot LED. -->
+  <exec_depend>python3-jetson-gpio</exec_depend>
+
+  <exec_depend>imav_arena</exec_depend>
+  <exec_depend>camera_publisher</exec_depend>
+  <exec_depend>gt_gate_detector</exec_depend>
+  <exec_depend>thermal_cam</exec_depend>
+
+  <!-- Core behaviour tree library. Pure Python, version 2.5.x.
+       apt:  ros-humble-py-trees
+       pip:  py_trees>=2.2,<2.6                                          -->
+  <exec_depend>py_trees</exec_depend>
+
+  <!-- NOTE: py_trees_ros is deliberately NOT a dependency. It would give us
+       tree-introspection topics and the py-trees-tree-watcher CLI, but it is
+       apt-only and not installed here, so depending on it would mean shipping
+       code that cannot be run or tested. bt_engine publishes a rendered tree
+       snapshot on ~/snapshot instead.                                   -->
+
+  <test_depend>ament_lint_auto</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

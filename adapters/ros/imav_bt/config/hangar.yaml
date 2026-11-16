@@ -1,0 +1,62 @@
+# The lab mock-up of the course: same survey as the gates below, in the
+# world's own frame.
+frame_id: odom
+
+anchors:
+  # 1.5 m in front of win_2, the way the course is laid out at the competition.
+  box_area: [1.986, -5.001, 1.50]
+
+origin: [-2.25, -6.0, 0.0]
+
+finish: [1.986, -4.501, 1.70]
+
+gates:
+  - element_id: win_1
+    plane_point: [-0.35, -5.50, 1.65]
+    direction: [0.0, 1.0, 0.0]
+    half_length: 0.3
+    v_gate: 0.3
+
+  - element_id: bar_red
+    plane_point: [-0.12, -4.50, 2.20]
+    direction: [0.0, 1.0, 0.0]
+    half_length: 0.3
+    v_gate: 0.3
+
+  - element_id: bars_blue
+    plane_point: [-0.12, -3.00, 0.15]
+    direction: [0.0, 1.0, 0.0]
+    half_length: 0.8
+    v_gate: 0.3
+
+  - element_id: turn
+    plane_point: [1.636, -1.369, 0.71]
+    direction: [0.0, -1.0, 0.0]
+    half_length: 0.05
+    v_gate: 0.1
+
+  - element_id: tubes
+    plane_point: [1.636, -1.769, 0.71]
+    direction: [0.0, -1.0, 0.0]
+    half_length: 0.3
+    v_gate: 0.2
+
+  - element_id: tube_post
+    plane_point: [1.986, -2.585, 1.00]
+    direction: [0.0, -1.0, 0.0]
+    half_length: 0.15
+    v_gate: 0.3
+
+  - element_id: win_2
+    plane_point: [1.986, -3.501, 1.65]
+    direction: [0.0, -1.0, 0.0]
+    half_length: 0.3
+    v_gate: 0.3
+
+transitions:
+  - from: bars_blue
+    to: turn
+    point: [1.25, -1.10, 0.50]
+    velocity: [0.30, 0.0, 0.0]
+    v_max: 0.4
+    a_max: 0.4

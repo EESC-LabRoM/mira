@@ -1,0 +1,65 @@
+x-training-image: &training-image
+  image: raptor-training
+  build:
+    context: .
+    dockerfile: docker/training.Dockerfile
+
+services:
+  ui:
+    <<: *training-image
+    command: uv run --locked --group training ui-server
+    ports: ["13337:13337"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:13337').read()"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  policy-check:
+    <<: *training-image
+    depends_on:
+      ui:
+        condition: service_healthy
+    environment:
+      RAPTOR_UI_URL: ws://ui:13337/backend
+    command: uv run --locked --group training python /workspace/policy_check.py
+
+  training-smoke:
+    <<: *training-image
+    volumes:
+      - ./training:/raptor/training:ro
+      - ./rl_tools:/raptor/rl_tools:ro
+      - ./training/data:/data:ro
+      - ./docker:/workspace:ro
+      - ./build/training:/artifacts
+    command: /workspace/train_policy.sh smoke
+
+  train:
+    <<: *training-image
+    volumes:
+      - ./training:/raptor/training:ro
+      - ./rl_tools:/raptor/rl_tools:ro
+      - ./training/data:/data:ro
+      - ./docker:/workspace:ro
+      - ./build/training:/artifacts
+    command: /workspace/train_policy.sh full
+
+  px4-firmware:
+    image: rltools/px4@sha256:3d47e51266d1522fca62755382437da6a8a7eb3b555d6cc690009db033f59718
+    volumes:
+      - ./px4:/raptor/px4
+      - ./rl_tools:/raptor/rl_tools:ro
+      - ./UPSTREAM.txt:/raptor/UPSTREAM.txt:ro
+      - ./docker:/workspace:ro
+      - ./build/px4:/artifacts
+    working_dir: /raptor/px4/px4_autopilot
+    command: /workspace/px4_firmware.sh
+
+  px4-sitl:
+    image: rltools/px4@sha256:3d47e51266d1522fca62755382437da6a8a7eb3b555d6cc690009db033f59718
+    volumes:
+      - ./px4:/raptor/px4
+      - ./rl_tools:/raptor/rl_tools:ro
+      - ./docker:/workspace:ro
+    working_dir: /raptor/px4/px4_autopilot
+    command: /workspace/px4_sitl.sh

@@ -1,0 +1,18 @@
+tick_hz: 10.0
+snapshot_every_n_ticks: 10
+
+flight_backend: px4
+
+safety:
+  min_battery: 0.25
+  max_odom_age_s: 1.0
+  require_odom: true
+  steps:
+    EmergencyLand:
+      ticks: 5
+
+topics:
+  odom: /odometry
+  goal_status: /drone_0_planning/goal_status
+  battery: /battery_status
+  goal: /move_base_simple/goal

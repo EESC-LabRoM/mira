@@ -1,0 +1,37 @@
+/hotspot_detector:
+  ros__parameters:
+    image_topic: /down_camera/rect/image_rect
+    camera_info_topic: /down_camera/rect/camera_info
+    thermal_topic: /thermal/image
+    odom_topic: /odometry
+    hotspot_topic: /hotspot/detection
+    boxes_topic: /hotspot/boxes
+    # The MLX90640 publishes no intrinsics, so the crate is projected onto its
+    # grid through the field of view its datasheet states, across the full 32
+    # by 24 pixels. The airframe carries the MLX90640-ESF-BAB, 55x35; the BAA
+    # is the 110x75 lens and reading it here scales every crate by two.
+    # The datasheet takes both angles at half sensitivity and allows the
+    # boresight 3 deg off normal, which is 5 cm at inspect_alt_m, so the mount
+    # is worth checking with thermal_cam check_thermal_alignment.py.
+    thermal_hfov_deg: 55.0
+    thermal_vfov_deg: 35.0
+    # Array runs at 2 Hz, 509 ms between frames; the worst observed
+    # image-to-nearest-thermal gap over the mission window was 582 ms.
+    # 0.7 s admits every pairing actually seen while halving the stale
+    # frame window.
+    max_thermal_age_s: 0.7
+    # Delta in degC over the frame median. The rulebook source is 50-80 degC
+    # against a 24 degC floor; the measured hot box cleared 25 degC and the
+    # cold ones stayed under 1 degC, so 10 keeps the hot box saturated and
+    # puts a lukewarm target out of reach.
+    score_threshold: 10.0
+    # Cells averaged inside the crate. Set from the source's measured size:
+    # it must not exceed the cells the source covers at inspect_alt_m.
+    score_cells: 3
+    # Above this speed the crate masks are dropped, so SAM3 solves once per
+    # station instead of once a second all flight.
+    settled_mps: 0.1
+    lid_m: [0.550, 0.360]
+    lid_top_z_m: 0.0759
+    max_pose_age_s: 0.15
+    dedupe_distance_m: 0.25

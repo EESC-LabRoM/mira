@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<!-- Stands in for the thermal signature until the thermal camera arrives.
+     A red square on the inner bottom of a crate, at the same z the detector
+     projects to (plane_z_m = 0.0105), so the drop point it computes is the
+     real one. Pure red, so it sits inside the detector's hue window while
+     the hawaii floor (H 13-35, S < 60) stays outside it. -->
+<sdf version="1.6">
+  <model name="hot_patch">
+    <static>true</static>
+    <link name="link_patch">
+      <visual name="v_patch">
+        <pose>0 0 0.0106 0 0 0</pose>
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.22 0.16</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 0 0 1</ambient>
+          <diffuse>1 0 0 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <emissive>0.35 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

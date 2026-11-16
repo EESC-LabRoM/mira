@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>baby_counter</name>
+  <version>0.1.0</version>
+  <description>
+    Counts the dolls inside the Mission 2 dark room.
+
+    Captures a frame sequence while the drone holds inside the room, then
+    resolves it to a single count with SAM 3 promptable concept segmentation.
+    Two backends: transformers (facebook/sam3, tracker supplies identity) for
+    the ground station and SITL, TensorRT (Embedl INT8 detector, identity from
+    frame-to-frame association) for the Jetson.
+  </description>
+
+  <maintainer email="pedrorabelosaraiva0@gmail.com">VLNontheFly</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>imav_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+
+  <!-- Model runtimes are deliberately NOT declared: neither is packaged for
+       rosdep and each belongs to one target only.
+       transformers backend: pip transformers>=5.5, torch. Weights are gated,
+       `hf auth login` then `facebook/sam3`.
+       tensorrt backend: the JetPack system tensorrt, version 10.1 or 10.3 and
+       no other (Embedl validated nothing newer; later TensorRT can return
+       silently wrong masks), plus an engine built on the board by
+       jetson_kit/build_engine.py. Never pip install tensorrt on Jetson. -->
+
+  <test_depend>ament_lint_auto</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

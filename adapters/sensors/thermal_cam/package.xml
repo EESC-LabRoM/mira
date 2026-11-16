@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>thermal_cam</name>
+  <version>0.1.0</version>
+  <description>
+    MLX90640-D55 thermal camera driver node for ROS 2.
+
+    Publishes the 24x32 temperature frame in degC on /thermal/image (32FC1),
+    which the hotspot detector scores the crates on, and a fixed-scale mono8
+    rendering of it on /thermal/image_viz to look at.
+    Tunables live in config/thermal_config.yaml; the camera mount lives in
+    Data/calibration_thermal_AIRFRAME.yaml and is published as static TF.
+
+    adafruit_mlx90640 is vendored inside the package (MIT licence) so no
+    system pip install is required.
+  </description>
+
+  <maintainer email="todo@example.com">raptor-team</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

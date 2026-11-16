@@ -1,0 +1,87 @@
+<?xml version="1.0" ?>
+<!-- The competition crate. Same geometry as model://box, black: the real
+     boxes are black, so the colour filter cannot tell them apart and SAM3
+     has to be the one that finds them. -->
+<sdf version="1.6">
+  <model name="box_black">
+    
+    <static>true</static>
+    
+    <link name="link_caixa">
+
+      <visual name="v_base">
+        <pose>0 0 0.005 0 0 0</pose>
+        <geometry><box><size>0.396 0.278 0.01</size></box></geometry>
+        <material>
+          <ambient>0.04 0.04 0.04 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <collision name="c_base">
+        <pose>0 0 0.005 0 0 0</pose>
+        <geometry><box><size>0.396 0.278 0.01</size></box></geometry>
+      </collision>
+
+
+      <visual name="v_frente">
+        <pose>0 0.134 0.071 0 0 0</pose>
+        <geometry><box><size>0.396 0.01 0.122</size></box></geometry>
+        <material>
+          <ambient>0.04 0.04 0.04 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <collision name="c_frente">
+        <pose>0 0.134 0.071 0 0 0</pose>
+        <geometry><box><size>0.396 0.01 0.122</size></box></geometry>
+      </collision>
+
+      <visual name="v_tras">
+        <pose>0 -0.134 0.071 0 0 0</pose>
+        <geometry><box><size>0.396 0.01 0.122</size></box></geometry>
+        <material>
+          <ambient>0.04 0.04 0.04 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <collision name="c_tras">
+        <pose>0 -0.134 0.071 0 0 0</pose>
+        <geometry><box><size>0.396 0.01 0.122</size></box></geometry>
+      </collision>
+
+
+      <visual name="v_direita">
+        <pose>0.193 0 0.071 0 0 0</pose>
+        <geometry><box><size>0.01 0.258 0.122</size></box></geometry>
+        <material>
+          <ambient>0.04 0.04 0.04 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <collision name="c_direita">
+        <pose>0.193 0 0.071 0 0 0</pose>
+        <geometry><box><size>0.01 0.258 0.122</size></box></geometry>
+      </collision>
+
+ 
+      <visual name="v_esquerda">
+        <pose>-0.193 0 0.071 0 0 0</pose>
+        <geometry><box><size>0.01 0.258 0.122</size></box></geometry>
+        <material>
+          <ambient>0.04 0.04 0.04 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <collision name="c_esquerda">
+        <pose>-0.193 0 0.071 0 0 0</pose>
+        <geometry><box><size>0.01 0.258 0.122</size></box></geometry>
+      </collision>
+
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,61 @@
+frame_id: odom
+
+origin: [-2.20, -6.00, 0.0]
+
+anchors:
+  takeoff_pad: [-2.35, -6.00, 1.20]
+  landing_pad: [2.26, -6.07, 0.6]
+  course_entry: [0.00, -6.50, 1.20]
+  window_a_red: [0.48, -5.444, 1.20]
+  window_a_blue: [-0.32, -5.444, 1.20]
+  red_bar_high: [0.00, -4.438, 2.30]
+  blue_bars_low: [0.00, -2.915, 0.10]
+  blue_bars_high: [0.00, -2.915, 0.70]
+  tube_passage: [0.00, -1.329, 0.75]
+  window_b_red: [0.705, 0.714, 1.170]
+  window_b_blue: [-0.015, 0.714, 1.155]
+  box_area: [0.00, 2.418, 1.50]
+  room_face: [-2.90, 4.504, 1.75]
+  room_interior: [-2.90, 5.754, 1.75]
+
+gates:
+  - element_id: win_1
+    plane_point: [-0.32, -5.444, 1.20]
+    direction: [0.0, 1.0, 0.0]
+    half_length: 0.3
+    v_gate: 0.3
+
+  - element_id: bar_red
+    plane_point: [0.0, -4.438, 2.20]
+    direction: [0.0, 1.0, 0.0]
+    half_length: 0.3
+    v_gate: 0.3
+
+  - element_id: bars_blue
+    plane_point: [0.0, -2.915, 0.10]
+    direction: [0.0, 1.0, 0.0]
+    half_length: 0.8
+    v_gate: 0.3
+
+  - element_id: tubes
+    plane_point: [0.00, -1.329, 0.75]
+    direction: [0.0, 1.0, 0.0]
+    half_length: 0.3
+    v_gate: 0.3
+
+  - element_id: tube_post
+    plane_point: [-0.35, -0.435, 1.00]
+    direction: [0.0, 1.0, 0.0]
+    half_length: 0.15
+    v_gate: 0.3
+
+  - element_id: win_2
+    plane_point: [-0.015, 0.714, 1.155]
+    direction: [0.0, 1.0, 0.0]
+    half_length: 0.3
+    v_gate: 0.3
+
+landing_platform:
+  size_m: 0.8
+  translation_speed_mps: 0.1
+  max_pitch_deg: 10.0

@@ -1,0 +1,7 @@
+# Upstream sources for raptor/px4 and raptor/rl_tools.
+# raptor/px4 and raptor/rl_tools/include are vendored copies of the paths below;
+# px4_autopilot is fetched by fetch_px4.sh. Update the commit and re-vendor together.
+rl-tools https://github.com/EESC-LabRoM/rl-tools.git da8772120bdc42695be9025163c6a7b34f70ba8f
+embedded_px4 https://github.com/EESC-LabRoM/px4.git 542dc1a9d058ef63c5ccd825ca790fdcb819d5aa
+px4_autopilot https://github.com/EESC-LabRoM/PX4-Autopilot.git c240d663238448373247f9914f798d173fb89d29
+rl_tools_policy_blob https://github.com/rl-tools/px4-blob d081d8ca4a558d90f864e352442da14a4c7dd866

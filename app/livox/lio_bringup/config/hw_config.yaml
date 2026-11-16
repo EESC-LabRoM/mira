@@ -1,0 +1,113 @@
+%YAML:1.0
+---
+# hw_config.yaml - LIO stack hardware and runtime configuration.
+#
+# A simple preset block that OVERRIDES the advanced block below it,
+# 0/1 integer flags, units in both the key suffix and the comment,
+# and extrinsics kept in Data/calibration_lidar_<airframe>.yaml.
+
+########################################################################
+# Simple configuration
+########################################################################
+
+# Select exactly one operational mode. The selected preset overrides the
+# advanced defaults below.
+# Available: bag_preset, deploy_preset
+lio_preset: "deploy_preset"
+
+presets:
+   bag_preset:
+      bag: 1                                   # 0: disabled | 1: enabled
+      bag_name: "movimentosbuscosdokido"        # rosbag2 directory name
+      bag_dir: "/imav_ws/src/raptor/bags/corrected/"  # absolute directory containing corrected bags
+      start_time_sec: 0.0                      # (s) playback start offset
+      playback_rate: 0.5                       # playback speed multiplier
+      playback_delay_sec: 3.0                  # (s) wait before first publication
+      use_sim_time: 1                          # replay publishes and consumes /clock
+      lid_topic: "/livox/lidar"                # native Livox CustomMsg
+
+   deploy_preset:
+      bag: 0                                   # live sensors; no rosbag player
+      use_sim_time: 0                          # wall clock
+      lid_topic: "/livox/lidar"                # Livox driver CustomMsg
+
+########################################################################
+# Advanced configuration
+########################################################################
+
+# Airframe variant. Selects Data/calibration_lidar_<airframe_version>.yaml, which
+# holds this vehicle's extrinsics.
+airframe_version: "mira"
+
+# FAST-LIO2 is the selected onboard estimator.
+use_sim_time: 0                               # 0: wall clock | 1: ROS clock; preset overrides
+
+# Topics. imu_topic is NOT set here: it is derived from imu_source below so the
+# IMU stream and its extrinsic can never be selected independently.
+lid_topic: "/livox/lidar"                     # livox_ros_driver2 CustomMsg
+odom_topic: "/lio/odometry"                    # canonical estimator output
+
+# IMU feeding the estimator.
+#   livox   -> /livox/imu, Mid-360 built-in IMU. Fixed +/-4 g range; measured to
+#              hard-clip at 39.267 m/s^2 during takeoff on both recorded flights.
+#   pixhawk -> /lio/pixhawk_imu, px4_imu_adapter output from
+#              /fmu/out/sensor_combined, already in base_link FLU. Never clipped
+#              on the same flights.
+# The source also selects the LiDAR-IMU extrinsic: livox uses the intra-sensor
+# imu_T_lidar, pixhawk uses the vehicle mount base_link_T_lidar.
+imu_source: "pixhawk"                          # livox | pixhawk
+
+# Frames
+world_frame: "odom"                           # locally initialized ENU gravity-aligned LIO frame
+body_frame: "base_link"                        # vehicle body, FLU
+lidar_frame: "lidar_link"                      # LiDAR sensor frame published by static_tf_broadcaster
+imu_frame: "imu_link"                          # IMU sensor frame published by static_tf_broadcaster
+
+# Sensor front end
+lidar_type: 1                                  # 1: Livox | 2: Velodyne | 3: Ouster | 4: other
+scan_line: 4                                   # Mid-360 laser lines
+scan_rate_hz: 10                               # (hz) sweeps per second
+timestamp_unit: 3                              # 0: s | 1: ms | 2: us | 3: ns
+blind_m: 0.5                                   # (m) points closer than this are discarded
+point_filter_num: 3                            # keep 1 of every N points
+
+# Estimator
+filter_size_surf_m: 0.5                        # (m) input downsample leaf size
+filter_size_map_m: 0.5                         # (m) map downsample leaf size
+cube_side_length_m: 1000.0                     # (m) local map cube edge
+fov_degree: 360.0                              # (deg)
+det_range_m: 100.0                             # (m) max usable range
+
+# ESIKF update iterations per scan.
+max_iteration: 3                               # iterations
+
+# IMU measurement noise.
+acc_cov: 0.1
+gyr_cov: 0.1
+
+# IMU noise. Upstream FAST-LIO2 defaults, not yet characterized against our
+# recordings for either IMU source.
+b_acc_cov: 0.0001
+b_gyr_cov: 0.0001
+
+# Time synchronization
+time_sync_en: 0                                # 0: disabled | 1: enabled. ONLY enable when external sync is truly impossible
+time_offset_lidar_to_imu_sec: 0.0              # (s) applied regardless of time_sync_en
+
+# Online extrinsic estimation between the LiDAR and the sensor's internal IMU.
+# Disabled for characterization so the measured behavior reflects the extrinsic
+# we supplied rather than one the estimator drifted into.
+extrinsic_est_en: 0                            # 0: disabled | 1: enabled
+
+# Output
+publish_path: 0                                # 0: disabled | 1: enabled
+publish_map: 0                                 # 0: disabled | 1: enabled
+publish_scan: 1                                # 0: disabled | 1: enabled
+publish_dense_scan: 0                          # 0: disabled | 1: enabled
+publish_scan_bodyframe: 1                      # 0: disabled | 1: enabled
+publish_tf: 0                                  # 0: disabled | 1: enabled. Phase A does not own any TF edge
+
+# Point cloud saving. Disabled: phase A measures the odometry stream, and
+# saving every frame to one PCD exhausts memory on long bags.
+pcd_save_en: 0                                 # 0: disabled | 1: enabled
+pcd_save_interval: -1                          # frames per PCD file. -1: all frames in ONE file

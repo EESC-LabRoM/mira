@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="doll">
+    <static>true</static>
+    <link name="link_principal">
+]
+      <visual name="v_boneca">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <!-- Aponta exatamente para o arquivo 3D que você colocou na pasta -->
+            <uri>model://doll/meshes/doll.obj</uri>
+            
+            <scale>0.25 0.25 0.25</scale> 
+          </mesh>
+        </geometry>
+      </visual>
+
+      <collision name="c_boneca">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://doll/meshes/doll.obj</uri>
+            <scale>0.25 0.25 0.25</scale>
+          </mesh>
+        </geometry>
+      </collision>
+
+    </link>
+  </model>
+</sdf>

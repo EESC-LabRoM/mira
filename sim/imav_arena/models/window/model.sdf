@@ -1,0 +1,300 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="window">
+    <static>true</static>
+    <link name="link_principal">
+
+      <!-- ========================================== -->
+      <!-- HASTES E BASES MARRONS                     -->
+      <!-- ========================================== -->
+      
+      <!-- Haste Esquerda -->
+      <visual name="v_haste_esq">
+        <pose>-0.775 0 1.0 0 0 0</pose>
+        <geometry>
+          <box><size>0.05 0.05 2.0</size></box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.27 0.07 1</ambient>
+          <diffuse>0.54 0.27 0.07 1</diffuse>
+        </material>
+      </visual>
+      <collision name="c_haste_esq">
+        <pose>-0.775 0 1.0 0 0 0</pose>
+        <geometry>
+          <box><size>0.05 0.05 2.0</size></box>
+        </geometry>
+      </collision>
+      
+      <!-- Haste Direita -->
+      <visual name="v_haste_dir">
+        <pose>0.775 0 1.0 0 0 0</pose>
+        <geometry>
+          <box><size>0.05 0.05 2.0</size></box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.27 0.07 1</ambient>
+          <diffuse>0.54 0.27 0.07 1</diffuse>
+        </material>
+      </visual>
+      <collision name="c_haste_dir">
+        <pose>0.775 0 1.0 0 0 0</pose>
+        <geometry>
+          <box><size>0.05 0.05 2.0</size></box>
+        </geometry>
+      </collision>
+
+      <!-- Bases -->
+      <visual name="v_base_esq">
+        <pose>-0.775 0 0.01 0 0 0</pose>
+        <geometry>
+          <box><size>0.4 0.4 0.02</size></box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.27 0.07 1</ambient>
+          <diffuse>0.54 0.27 0.07 1</diffuse>
+        </material>
+      </visual>
+      
+      <visual name="v_base_dir">
+        <pose>0.775 0 0.01 0 0 0</pose>
+        <geometry>
+          <box><size>0.4 0.4 0.02</size></box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.27 0.07 1</ambient>
+          <diffuse>0.54 0.27 0.07 1</diffuse>
+        </material>
+      </visual>
+
+
+      <!-- ========================================== -->
+      <!-- PLACA DE MADEIRA OSB (MONTADA EM 5 PARTES) -->
+      <!-- TEXTURA PBR (Gazebo Fortress)              -->
+      <!-- ========================================== -->
+
+      <!-- 1. OSB Esquerda -->
+      <visual name="v_osb_esq">
+        <pose>-0.725 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.04 0.6</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://window/materials/textures/mdf.jpeg</albedo_map></metal></pbr>
+        </material>
+      </visual>
+      <collision name="c_osb_esq">
+        <pose>-0.725 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.04 0.6</size></box></geometry>
+      </collision>
+
+      <!-- 2. OSB Meio -->
+      <visual name="v_osb_meio">
+        <pose>0.10 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.20 0.04 0.6</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://window/materials/textures/mdf.jpeg</albedo_map></metal></pbr>
+        </material>
+      </visual>
+      <collision name="c_osb_meio">
+        <pose>0.10 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.20 0.04 0.6</size></box></geometry>
+      </collision>
+
+      <!-- 3. OSB Direita -->
+      <visual name="v_osb_dir">
+        <pose>0.725 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.04 0.6</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://window/materials/textures/mdf.jpeg</albedo_map></metal></pbr>
+        </material>
+      </visual>
+      <collision name="c_osb_dir">
+        <pose>0.725 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.04 0.6</size></box></geometry>
+      </collision>
+
+      <!-- 4. OSB Acima da Janela Vermelha -->
+      <visual name="v_osb_verm_top">
+        <pose>0.45 0 1.475 0 0 0</pose>
+        <geometry><box><size>0.5 0.04 0.05</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://window/materials/textures/mdf.jpeg</albedo_map></metal></pbr>
+        </material>
+      </visual>
+      <collision name="c_osb_verm_top">
+        <pose>0.45 0 1.475 0 0 0</pose>
+        <geometry><box><size>0.5 0.04 0.05</size></box></geometry>
+      </collision>
+
+      <!-- 5. OSB Abaixo da Janela Vermelha -->
+      <visual name="v_osb_verm_bot">
+        <pose>0.45 0 0.925 0 0 0</pose>
+        <geometry><box><size>0.5 0.04 0.05</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://window/materials/textures/mdf.jpeg</albedo_map></metal></pbr>
+        </material>
+      </visual>
+      <collision name="c_osb_verm_bot">
+        <pose>0.45 0 0.925 0 0 0</pose>
+        <geometry><box><size>0.5 0.04 0.05</size></box></geometry>
+      </collision>
+
+      <!-- 6. OSB Fechamento Topo -->
+      <visual name="v_osb_fechamento_top">
+        <pose>0 0 1.525 0 0 0</pose>
+        <geometry><box><size>1.5 0.04 0.05</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://window/materials/textures/mdf.jpeg</albedo_map></metal></pbr>
+        </material>
+      </visual>
+      <collision name="c_osb_fechamento_top">
+        <pose>0 0 1.525 0 0 0</pose>
+        <geometry><box><size>1.5 0.04 0.05</size></box></geometry>
+      </collision>
+
+      <!-- 7. OSB Fechamento Base -->
+      <visual name="v_osb_fechamento_bot">
+        <pose>0 0 0.875 0 0 0</pose>
+        <geometry><box><size>1.5 0.04 0.05</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://window/materials/textures/mdf.jpeg</albedo_map></metal></pbr>
+        </material>
+      </visual>
+      <collision name="c_osb_fechamento_bot">
+        <pose>0 0 0.875 0 0 0</pose>
+        <geometry><box><size>1.5 0.04 0.05</size></box></geometry>
+      </collision>
+
+
+      <!-- ========================================== -->
+      <!-- BORDAS COLORIDAS (Apenas Visual)           -->
+      <!-- ========================================== -->
+      
+      <visual name="v_azul_top">
+        <pose>-0.35 0 1.475 0 0 0</pose>
+        <geometry><box><size>0.7 0.042 0.05</size></box></geometry>
+        <material>
+          <ambient>0 0 1 1</ambient>
+          <diffuse>0 0 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_azul_top">
+        <pose>-0.35 0 1.475 0 0 0</pose>
+        <geometry><box><size>0.7 0.042 0.05</size></box></geometry>
+      </collision>
+
+      <visual name="v_azul_bot">
+        <pose>-0.35 0 0.925 0 0 0</pose>
+        <geometry><box><size>0.7 0.042 0.05</size></box></geometry>
+        <material>
+          <ambient>0 0 1 1</ambient>
+          <diffuse>0 0 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_azul_bot">
+        <pose>-0.35 0 0.925 0 0 0</pose>
+        <geometry><box><size>0.7 0.042 0.05</size></box></geometry>
+      </collision>
+
+      <visual name="v_azul_esq">
+        <pose>-0.675 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.042 0.5</size></box></geometry>
+        <material>
+          <ambient>0 0 1 1</ambient>
+          <diffuse>0 0 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_azul_esq">
+        <pose>-0.675 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.042 0.5</size></box></geometry>
+      </collision>
+
+      <visual name="v_azul_dir">
+        <pose>-0.025 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.042 0.5</size></box></geometry>
+        <material>
+          <ambient>0 0 1 1</ambient>
+          <diffuse>0 0 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_azul_dir">
+        <pose>-0.025 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.042 0.5</size></box></geometry>
+      </collision>
+
+      <visual name="v_verm_top">
+        <pose>0.45 0 1.425 0 0 0</pose>
+        <geometry><box><size>0.5 0.042 0.05</size></box></geometry>
+        <material>
+          <ambient>1 0 0 1</ambient>
+          <diffuse>1 0 0 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_verm_top">
+        <pose>0.45 0 1.425 0 0 0</pose>
+        <geometry><box><size>0.5 0.042 0.05</size></box></geometry>
+      </collision>
+
+      <visual name="v_verm_bot">
+        <pose>0.45 0 0.975 0 0 0</pose>
+        <geometry><box><size>0.5 0.042 0.05</size></box></geometry>
+        <material>
+          <ambient>1 0 0 1</ambient>
+          <diffuse>1 0 0 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_verm_bot">
+        <pose>0.45 0 0.975 0 0 0</pose>
+        <geometry><box><size>0.5 0.042 0.05</size></box></geometry>
+      </collision>
+
+      <visual name="v_verm_esq">
+        <pose>0.225 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.042 0.4</size></box></geometry>
+        <material>
+          <ambient>1 0 0 1</ambient>
+          <diffuse>1 0 0 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_verm_esq">
+        <pose>0.225 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.042 0.4</size></box></geometry>
+      </collision>
+
+      <visual name="v_verm_dir">
+        <pose>0.675 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.042 0.4</size></box></geometry>
+        <material>
+          <ambient>1 0 0 1</ambient>
+          <diffuse>1 0 0 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="c_verm_dir">
+        <pose>0.675 0 1.20 0 0 0</pose>
+        <geometry><box><size>0.05 0.042 0.4</size></box></geometry>
+      </collision>
+
+    </link>
+  </model>
+</sdf>

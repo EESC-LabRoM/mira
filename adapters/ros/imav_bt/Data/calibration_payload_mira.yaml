@@ -1,0 +1,15 @@
+%YAML:1.0
+---
+# Payload mounts on the real airframe. A_T_B maps a point in frame B into A.
+# base_link is FLU (+X nose, +Y left, +Z up) with its origin at the Pixhawk IMU.
+
+# Mission 3 cone release: where the cone is when the servo lets go. Identity
+# rotation, a released cone falls along gravity.
+base_link_T_cone_release: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [1.0, 0.0, 0.0, -0.184782,
+          0.0, 1.0, 0.0,  0.0,
+          0.0, 0.0, 1.0, -0.0346,
+          0.0, 0.0, 0.0,  1.0]

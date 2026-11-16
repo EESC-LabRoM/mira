@@ -1,0 +1,15 @@
+[project]
+name = "raptor-dev"
+version = "0"
+requires-python = ">=3.10,<3.11"
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+training = [
+    "foundation-policy==1.0.1",
+    "l2f==2.0.18",
+    "ui-server==0.0.13",
+    "p2s==0.1.14",
+]

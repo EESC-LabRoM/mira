@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>imav_msgs</name>
+  <version>0.1.0</version>
+  <description>
+    Message definitions shared by the IMAV 2026 indoor stack: detector output,
+    solved obstacle poses, waypoint corrections, node health and mission phase.
+
+    Setpoints are deliberately NOT defined here. The stack publishes the PX4
+    px4_msgs/TrajectorySetpoint so the policy consumes the same topic the
+    native controller would, and there is one setpoint path in simulation and
+    on the vehicle.
+  </description>
+
+  <maintainer email="marcotayar@gmail.com">Marco Tayar</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>action_msgs</depend>
+
+  <exec_depend>rosidl_default_runtime</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

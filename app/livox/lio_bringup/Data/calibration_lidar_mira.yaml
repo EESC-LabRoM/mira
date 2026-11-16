@@ -1,0 +1,44 @@
+%YAML:1.0
+---
+# calibration_lidar_mira.yaml - extrinsics for one airframe variant.
+# Selected by airframe_version in config/hw_config.yaml.
+#
+# A_T_B maps a point expressed in frame B into frame A.
+#
+# This file owns both the factory intra-sensor calibration and the measured
+# vehicle installation transform used by the LIO stack.
+
+airframe_version: "mira"
+
+# Intra-sensor: the Mid-360's internal IMU relative to its laser origin.
+# Source: Livox factory value, upstream FAST-LIO2 config/mid360.yaml default.
+# Consumed by: FAST-LIO2 mapping.extrinsic_T / mapping.extrinsic_R.
+# NOT the vehicle mount.
+imu_T_lidar: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [1.0, 0.0, 0.0, -0.011,
+          0.0, 1.0, 0.0, -0.02329,
+          0.0, 0.0, 1.0,  0.04412,
+          0.0, 0.0, 0.0,  1.0]
+
+# Vehicle installation: maps native Mid-360 LiDAR coordinates into base_link
+# FLU. base_link +X points to the nose, +Y left, and +Z up.
+#
+# As-built installation (physically verified):
+#   - the M12 connector faces the vehicle nose;
+#   - the Livox logo and native LiDAR +X face the vehicle tail;
+#   - the 30 degree mount pitches native +X tail/up and native +Z nose/up.
+#
+# The Pixhawk arrow faces the tail and PX4 applies ROTATION_YAW_180. That board
+# rotation is already reflected in PX4 body-frame topics and is not part of
+# this LiDAR mount transform.
+base_link_T_lidar: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [-0.8660254037844387, 0.0, 0.5,                0.040,
+           0.0,               -1.0, 0.0,                0.000,
+           0.5,                0.0, 0.8660254037844387, 0.095,
+           0.0,                0.0, 0.0,                1.000]
