@@ -3,7 +3,7 @@
   <h1>MIRA: Modular Indoor Research Architecture</h1>
   <b>An open-source micro-UAV for indoor research</b>
   <br>
-  Marco S. Tayar*, Felipe Tommaselli*, Gianluca Capezzuto*, Pedro Antonio Rabelo Saraiva*, Pedro H. V. de Freitas, Lucas Kido, Guilherme Sonego, Ricardo V. Godoy, Marcelo Becker
+  Lucas K. de Oliveira*, Felipe Tommaselli*, João Aires Marsicano*, Marco S. Tayar, Pedro A. R. Saraiva, Gianluca Capezzuto, Ricardo V. Godoy, Marcelo Becker
   <br>
   University of São Paulo (USP), Brazil &nbsp;·&nbsp; *Equal contributions
   <br><br>
