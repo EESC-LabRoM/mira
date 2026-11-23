@@ -6,17 +6,17 @@ const MESH = 'assets/meshes/';
 const ACCENT = 0xe5322d;
 
 const PARTS = [
-  { id: 'frame', label: 'Carbon frame', cad: 'Drone_5pol', files: ['frame'], color: 0x1a1b1f, rough: .55, metal: .25, mass: .130, dir: [0, 0, 0], desc: 'Main-body plates. Black carbon in the URDF; the collision box is 0.329 × 0.294 × 0.118 m.' },
-  { id: 'guard', label: 'Propeller guard', cad: 'Protetor_5pol', files: ['guard'], color: 0x1a1b1f, rough: .55, metal: .25, mass: .100, dir: [0, 0, -.07], desc: 'One-piece guard around the four rotors; protects the props in contact with walls and bars.' },
-  { id: 'spacers', label: 'Spacers', cad: 'Espassador', files: ['spacers'], color: 0x9fa3a8, rough: .35, metal: .8, mass: .015, dir: [0, 0, .035], desc: 'Steel standoffs between the frame plates.' },
-  { id: 'motors', label: 'Motors', cad: 'Motor 2107.5 × 4', files: ['motors'], color: 0xc7c7cc, rough: .3, metal: .85, mass: .132, dir: [0, 0, -.035], desc: 'Four brushless motors. Simulated with a thrust constant of 8.55e-6 and 12.5 ms / 25 ms time constants.' },
-  { id: 'props', label: 'Propellers', cad: 'Propeller CCW/CW Pusher × 4', files: [], color: 0xd90d0d, rough: .4, metal: 0, mass: .018, dir: [0, 0, .06], desc: 'Rotors 0 and 1 spin counter-clockwise, rotors 2 and 3 clockwise. 4.5 g each.' },
+  { id: 'frame', label: 'Airframe', cad: 'Drone_5pol', files: ['frame'], color: 0x1a1b1f, rough: .55, metal: .25, mass: .130, dir: [0, 0, 0], desc: 'Central avionics deck and arms, 3D-printed in PLA with 15 % honeycomb infill and four perimeter walls. The collision box in the URDF is 0.329 × 0.294 × 0.118 m.' },
+  { id: 'guard', label: 'Propeller guard', cad: 'Protetor_5pol', files: ['guard'], color: 0x1a1b1f, rough: .55, metal: .25, mass: .100, dir: [0, 0, -.07], desc: 'Collision guard around the four rotors; it protects the propellers in contact with walls and bars.' },
+  { id: 'spacers', label: 'Spacers', cad: 'Espassador', files: ['spacers'], color: 0x9fa3a8, rough: .35, metal: .8, mass: .015, dir: [0, 0, .035], desc: 'Standoffs between the frame plates.' },
+  { id: 'motors', label: 'Motors', cad: 'Motor 2107.5 × 4', files: ['motors'], color: 0xc7c7cc, rough: .3, metal: .85, mass: .132, dir: [0, 0, -.035], desc: 'Four GEPRC SpeedX2 2107.5, 1960 KV motors. Simulated with a thrust constant of 8.55e-6 and 12.5 ms / 25 ms time constants.' },
+  { id: 'props', label: 'Propellers', cad: 'Propeller CCW/CW Pusher × 4', files: [], color: 0xd90d0d, rough: .4, metal: 0, mass: .018, dir: [0, 0, .06], desc: 'T-Motor T5146. Rotors 0 and 1 spin counter-clockwise, rotors 2 and 3 clockwise. 4.5 g each in the URDF.' },
   { id: 'supports', label: 'Supports', cad: 'Suporte Jetson, Suporte_D435I', files: ['supports'], color: 0xede9e3, rough: .65, metal: 0, mass: .010, dir: [0, 0, .06], desc: 'White supports that hold the Jetson and the camera module.' },
-  { id: 'jetson', label: 'Jetson module', cad: 'A603', files: ['jetson'], color: 0x4d4d52, rough: .6, metal: .3, mass: .100, dir: [-.05, 0, .16], desc: 'Companion computer: LIO, behavior tree, trajectory generation and SAM3 inference.' },
-  { id: 'battery', label: 'Battery', cad: 'Bateria', files: ['battery'], color: 0x2b2c30, rough: .7, metal: .1, mass: .190, dir: [0, 0, .11], desc: 'Cell count and capacity are not recorded in the repository.' },
+  { id: 'jetson', label: 'Jetson module', cad: 'A603', files: ['jetson'], color: 0x4d4d52, rough: .6, metal: .3, mass: .100, dir: [-.05, 0, .16], desc: 'Companion computer, a Jetson Orin NX 16 GB in the flown configuration. Runs ROS 2 and the XRCE agent in Docker, and in the mission stack LIO, the behavior tree and SAM3 inference.' },
+  { id: 'battery', label: 'Battery', cad: 'Bateria', files: ['battery'], color: 0x2b2c30, rough: .7, metal: .1, mass: .190, dir: [0, 0, .11], desc: 'iFlight Fullsend Li-ion, 6S, 4000 mAh (paper bill of materials).' },
   { id: 'camera', label: 'Camera module', cad: 'IntelRealsense_D435_Multibody', files: ['realsense'], color: 0x4d4d52, rough: .5, metal: .3, mass: .072, dir: [.07, 0, .03], desc: 'Camera module in the nose, from the CAD assembly.' },
-  { id: 'electronics', label: 'Flight controller & ESC', cad: 'NxtPX4v2, Tekko32 F4 4in1 Mini 45A, XT60E-M', files: ['electronics'], color: 0x1b5e3a, rough: .5, metal: .2, mass: .080, dir: [0, 0, -.045], desc: 'Pixhawk-class flight controller, 4-in-1 45 A ESC and the XT60 power connector.' },
-  { id: 'lidar', label: 'Livox Mid-360', cad: 'lidar_link', files: [], color: 0x141414, rough: .4, metal: .4, mass: .265, dir: [0, 0, .13], desc: 'Mounted at (0.040, 0, 0.095) m, pitched 30° and yawed 180°. Native vertical field of view −7° to 52°.' },
+  { id: 'electronics', label: 'Flight controller & ESC', cad: 'NxtPX4v2, Tekko32 F4 4in1 Mini 45A, XT60E-M', files: ['electronics'], color: 0x1b5e3a, rough: .5, metal: .2, mass: .080, dir: [0, 0, -.045], desc: 'Pixhawk 6C Mini flight controller and a 45 A 4-in-1 ESC (Hobbywing XRotor in the paper), with the XT60 power connector.' },
+  { id: 'lidar', label: 'Livox Mid-360', cad: 'lidar_link', files: [], color: 0x141414, rough: .4, metal: .4, mass: .265, dir: [0, 0, .13], desc: 'Added by the mission stack; the paper lists a 3D LiDAR as a supported extension, not part of its baseline. Mounted at (0.040, 0, 0.095) m, pitched 30° and yawed 180°; native vertical field of view −7° to 52°.' },
 ];
 
 const ROTORS = [

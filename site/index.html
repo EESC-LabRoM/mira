@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MIRA: Modular Indoor Research Architecture</title>
-<meta name="description" content="MIRA is an open ROS 2 and PX4 indoor quadrotor with onboard LiDAR-inertial odometry, SAM3 perception, behavior-tree missions and an RL flight policy.">
-<meta property="og:title" content="MIRA">
-<meta property="og:description" content="An open ROS 2 and PX4 indoor quadrotor: LiDAR-inertial odometry, SAM3 perception, behavior-tree missions and an RL flight policy.">
+<meta name="description" content="MIRA is an open-source micro-UAV for indoor research: a replicable 3D-printed PLA airframe with detachable arms, a containerized ROS 2 and PX4 bridge over Micro XRCE-DDS, and an IMAV mission stack.">
+<meta property="og:title" content="MIRA: Modular Indoor Research Architecture">
+<meta property="og:description" content="An open-source micro-UAV for indoor research: 3D-printed PLA airframe with detachable arms, a containerized ROS 2 and PX4 bridge, and an IMAV mission stack.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/mira.webp">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -30,21 +30,24 @@
   <symbol id="i-cube" viewBox="0 0 16 16"><path d="M8 0 1 3.5v9L8 16l7-3.5v-9L8 0zm0 1.8 4.6 2.3L8 6.4 3.4 4.1 8 1.8zM2.5 5.3l4.8 2.4v6.6l-4.8-2.4V5.3zm6.2 9V7.7l4.8-2.4v6.6l-4.8 2.4z"/></symbol>
   <symbol id="i-flow" viewBox="0 0 16 16"><path d="M1 2h5v4H1V2zm9 0h5v4h-5V2zM5.5 10h5v4h-5v-4zM3.5 6v2h9V6h-1v1h-3.5V6h-1v1H4.5V6h-1z"/></symbol>
   <symbol id="i-play" viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5L3 1.5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3 0h7l4 4v12H3V0zm6.5 1.5V5H13L9.5 1.5zM5 8h6v1H5V8zm0 2.5h6v1H5v-1zM5 5.5h3v1H5v-1z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 16 16"><path d="M9 1h6v6h-1.5V3.6L7.3 9.8 6.2 8.7l6.2-6.2H9V1zM2 3h4v1.5H3.5v8h8V10H13v4H2V3z"/></symbol>
 </svg>
 
 <nav class="sidebar" id="nav">
   <a href="#home">Home</a>
-  <a href="#overview">Overview</a>
+  <a href="#abstract">Abstract</a>
   <a href="#mechanical">Mechanical design</a>
   <a href="#hardware">Hardware</a>
   <a href="#pipeline">Data pipeline</a>
   <a href="#controller">Controller</a>
+  <a href="#results">Results</a>
   <a href="#missions">Missions</a>
   <a href="#perception">Perception</a>
   <a href="#architecture">Software</a>
   <a href="#simulation">Simulation</a>
   <a href="#start">Get started</a>
-  <a href="#contact">Contact</a>
+  <a href="#citation">Citation</a>
 </nav>
 <nav class="topbar" id="topbar"></nav>
 
@@ -55,31 +58,34 @@
     <svg class="logo"><use href="#logo"/></svg>
     <h1><span class="a">MIRA</span>: Modular Indoor Research Architecture</h1>
   </div>
-  <p class="sub">An open ROS 2 and PX4 quadrotor for autonomous indoor missions, with onboard LiDAR-inertial odometry, SAM3 perception and a reinforcement-learning flight policy.</p>
-  <p class="affil"><b>Mobile Robotics Group</b> · University of São Paulo, Brazil</p>
+  <p class="sub">An open-source micro-UAV for indoor research: a replicable 3D-printed airframe with detachable arms, a containerized ROS 2 and PX4 bridge, and a behavior-tree mission stack for the IMAV competition.</p>
+  <p class="authors">Marco S. Tayar<sup>*</sup>, Felipe Tommaselli<sup>*</sup>, Gianluca Capezzuto<sup>*</sup>, Pedro Antonio Rabelo Saraiva<sup>*</sup>, Pedro H. V. de Freitas, Lucas Kido, Guilherme Sonego, Ricardo V. Godoy, Marcelo Becker</p>
+  <p class="affil"><b>University of São Paulo (USP), Brazil</b></p>
+  <p class="affil"><sup>*</sup>Equal contributions</p>
   <div class="pills">
+    <a class="pill" href="https://arxiv.org/abs/2607.11785"><svg><use href="#i-doc"/></svg>Paper</a>
     <a class="pill" href="https://github.com/EESC-LabRoM/mira"><svg><use href="#i-github"/></svg>GitHub</a>
     <a class="pill" href="#mechanical"><svg><use href="#i-cube"/></svg>3D viewer</a>
-    <a class="pill" href="#pipeline"><svg><use href="#i-flow"/></svg>Data pipeline</a>
-    <a class="pill" href="#start"><svg><use href="#i-play"/></svg>Get started</a>
+    <a class="pill" href="https://vln-on-the-fly.github.io/"><svg><use href="#i-ext"/></svg>VLN on the Fly</a>
   </div>
   <div class="hero-stage reveal">
-    <img src="assets/mira.webp" alt="Render of the MIRA quadrotor: carbon-fibre frame with propeller guards, red propellers and the Jetson compute module" width="1920" height="1080">
+    <img src="assets/mira.webp" alt="Render of the MIRA quadrotor: a quad with propeller guards, red propellers and the Jetson compute module" width="1920" height="1080">
     <span class="tag">CAD render · Fusion 360</span>
   </div>
 </section>
 
-<section id="overview" class="alt">
+<section id="abstract" class="alt">
   <div class="col reveal">
-    <div class="sec-title"><h2>Overview</h2></div>
-    <p class="just lead">MIRA is a four-rotor, propeller-guarded research quadrotor built around a PX4 flight controller and a Jetson companion computer. A Livox Mid-360 LiDAR and FAST-LIO provide onboard odometry, so the vehicle does not depend on motion capture. A down-looking and a forward camera feed SAM3-based perception, and an MLX90640 thermal array finds hot objects. Mission logic is a py_trees behavior tree that ticks at 10 Hz and drives a trajectory generator; its setpoints reach a RAPTOR reinforcement-learning policy that runs inside PX4.</p>
-    <p class="just">The same stack runs unchanged against PX4 SITL and Gazebo Harmonic. The code is organised as a hexagonal architecture, so mission logic stays free of ROS, PX4 and hardware details. The vehicle was developed for the IMAV indoor micro air vehicle competition.</p>
+    <div class="sec-title"><h2>Abstract</h2></div>
+    <p class="just lead">Indoor robotics research increasingly relies on micro-UAV platforms whose airframes, electronics, and control software are open to modification. Off-the-shelf platforms often lack the low-level access that such modifications require, while building a custom vehicle demands substantial engineering effort before the first flight test. We present MIRA (Modular Indoor Research Architecture), an open-source micro-UAV for indoor research, built around a replicable 3D-printed PLA airframe with detachable arms and a containerized low-level software package that manages the companion-to-autopilot communication bridge via Micro XRCE-DDS. Designed as a white-box architecture, its core subsystems, including the companion computer, are individually replaceable without firmware refactoring, which supports local fabrication, crash-localized repair, and component substitution from existing laboratory inventory.</p>
+    <p class="just">We characterize MIRA through autonomous flights comprising takeoff, hovering, trajectory tracking, and landing within an optical motion-capture volume. The communication pipeline sustains a median companion-to-autopilot latency of 0.02 ms, and structural vibration remains stable during dynamic maneuvers and below the reference level adopted in the paper. All design files and software are released openly. <a href="https://arxiv.org/abs/2607.11785">Read the paper on arXiv</a>.</p>
+    <p class="just">This repository goes beyond the paper's baseline. It carries the mission stack the team flies at IMAV: a Livox Mid-360 and FAST-LIO for onboard odometry, SAM3-based perception with a thermal array, py_trees behavior trees at 10 Hz driving a trajectory generator, the RAPTOR reinforcement-learning policy inside PX4, and a Gazebo Harmonic simulation. The code is organised as a hexagonal architecture, so mission logic stays free of ROS, PX4 and hardware details.</p>
   </div>
   <div class="stats reveal">
-    <div class="stat"><div class="n">4<small>missions</small></div><p>Implemented as behavior trees for the IMAV arena.</p></div>
-    <div class="stat"><div class="n">10<small>Hz</small></div><p>Behavior-tree tick; trajectory generator at 100 Hz.</p></div>
-    <div class="stat"><div class="n">500<small>Hz</small></div><p>Policy inference rate inside PX4 (control interval 100 Hz).</p></div>
-    <div class="stat"><div class="n">≈1.1<small>kg</small></div><p>Estimated take-off mass from the CAD, LiDAR included.</p></div>
+    <div class="stat"><div class="n">229<small>mm</small></div><p>Diagonal span of the baseline airframe (paper).</p></div>
+    <div class="stat"><div class="n">≈5<small>T/W</small></div><p>Thrust-to-weight ratio of the baseline (paper).</p></div>
+    <div class="stat"><div class="n">0.02<small>ms</small></div><p>Median companion-to-autopilot latency over Micro XRCE-DDS (paper).</p></div>
+    <div class="stat"><div class="n">US$451</div><p>Flight core: frame, motors, propellers, battery, ESC and flight controller (paper).</p></div>
   </div>
 </section>
 
@@ -87,7 +93,7 @@
   <div class="wide reveal">
     <div class="sec-title"><h2>Mechanical Design</h2></div>
     <div class="col">
-      <p class="just">The airframe is a carbon-fibre frame inside a one-piece propeller guard, with the rotors 0.175 m apart along the body x axis and 0.14 m along y. Everything below is loaded from the same STL meshes that the simulator uses, expressed in the <code>base_link</code> frame (x forward, y left, z up). Drag to orbit, scroll to zoom, and use the slider to explode the assembly.</p>
+      <p class="just">The baseline airframe is 3D-printed in PLA on a desktop FDM printer: a central avionics deck and four detachable arms, printed with a 15 % honeycomb infill and four perimeter walls. The arms are the crash-mitigation mechanism, since a damaged arm is replaced instead of the whole frame. Everything below is loaded from the same STL meshes that the simulator uses, expressed in the <code>base_link</code> frame (x forward, y left, z up). Drag to orbit, scroll to zoom, and use the slider to explode the assembly.</p>
     </div>
     <div class="viewer" id="viewer" style="margin-top:26px">
       <div class="loading" id="viewer-loading">Loading meshes…</div>
@@ -116,30 +122,44 @@
 <section id="hardware" class="alt">
   <div class="wide">
     <div class="sec-title reveal"><h2>Hardware &amp; Specifications</h2></div>
-    <div class="col reveal"><p class="just">Select a subsystem to review its parts and the calibrated values the software uses. Rows marked with the cube open the part in the 3D viewer.</p></div>
+    <div class="col reveal"><p class="just">Select a subsystem to review its parts. The bill of materials is the one reported in the paper; the other tabs add the calibrated values the software in this repository uses. Rows marked with the cube open the part in the 3D viewer.</p></div>
     <div class="tabs-wrap reveal"><div class="tabs" data-tabs="hw">
-      <button class="on" data-t="sensing">Sensing</button>
+      <button class="on" data-t="bom">Bill of materials</button>
+      <button data-t="sensing">Sensing</button>
       <button data-t="compute">Compute &amp; flight control</button>
       <button data-t="payload">Payload</button>
       <button data-t="frame">Frame &amp; propulsion</button>
     </div></div>
 
     <div class="col" data-pane="hw" style="max-width:900px">
-      <div data-p="sensing" class="reveal">
+      <div data-p="bom" class="reveal">
+        <table class="spec"><tr><th>Component</th><th>Product and specification</th><th>US$</th></tr>
+          <tr><td>Frame</td><td>PLA (FDM), 15 % infill</td><td>≈ 5</td></tr>
+          <tr><td>Motors × 4</td><td>GEPRC SpeedX2 2107.5, 1960 KV</td><td>96</td></tr>
+          <tr><td>Propellers × 4</td><td>T-Motor T5146</td><td>6</td></tr>
+          <tr><td>Battery</td><td>iFlight Fullsend Li-ion, 6S, 4000 mAh</td><td>50</td></tr>
+          <tr><td>ESC</td><td>Hobbywing XRotor 45 A 4-in-1</td><td>115</td></tr>
+          <tr><td>Flight controller</td><td>Pixhawk 6C Mini, STM32H743</td><td>179</td></tr>
+          <tr><td><b>Flight core</b></td><td>subtotal</td><td><b>451</b></td></tr>
+          <tr><td>Companion computer</td><td>Jetson Orin NX 16 GB (flown): 999, total 1,450<br>Jetson Orin Nano 8 GB (not flown): 399, total 850<br>Raspberry Pi 5 8 GB (not flown): 175, total 626<br>Raspberry Pi 5 4 GB (not flown): 110, total 561</td><td></td></tr>
+        </table>
+        <p class="note">Table II of the paper, vendor listings accessed in October 2026. Frame cost is filament only. The motor price is the listing price shared by the 1960 and 2450 KV versions, and the propeller price is a retailer price. Jetson prices are NVIDIA 1k-unit prices; carrier board, storage and cooling are not included. The bridge needs only a companion computer that runs Docker with ROS 2 and exposes a serial port; only the Orin NX was flight-validated.</p>
+      </div>
+      <div data-p="sensing" hidden>
         <table class="spec"><tr><th>Sensor</th><th>Specification</th></tr>
           <tr class="link" data-focus="lidar"><td>LiDAR ⬡<br><small>Livox Mid-360</small></td><td>Mounted at (0.040, 0, 0.095) m with a 30° pitch and 180° yaw; native vertical field of view −7° to 52°. The IMU used by FAST-LIO is the Pixhawk's by default.</td></tr>
           <tr class="link" data-focus="front"><td>Front camera ⬡<br><small>UVC, 640×480</small></td><td>fx 623.4, fy 621.9, cx 251.9, cy 245.2; plumb-bob distortion. Pose (0.177, 0, −0.0295) m, looking forward. 30 fps by default.</td></tr>
           <tr class="link" data-focus="down"><td>Down camera ⬡<br><small>CSI, 1640×1232</small></td><td>fx 1272.0, fy 1291.3; horizontal field of view 65.6°. Captured through <code>nvarguscamerasrc</code> and GStreamer. Pose (0.0071, 0, −0.0375) m, pitched to look down.</td></tr>
           <tr class="link" data-focus="thermal"><td>Thermal array ⬡<br><small>MLX90640 (I²C 0x33)</small></td><td>Field of view 55° × 35°; 4 Hz refresh, emissivity 0.95. A pixel counts as hot above 40 °C. Published as <code>/thermal/image</code> in °C.</td></tr>
         </table>
-        <p class="note">Calibration files: <code>adapters/sensors/*/Data/calibration_*_mira.yaml</code> and <code>app/livox/lio_bringup/Data/calibration_lidar_mira.yaml</code>.</p>
+        <p class="note">These sensors belong to the mission stack in this repository; the paper's baseline flights used motion-capture pose and list exteroceptive sensors as extensions. Calibration files: <code>adapters/sensors/*/Data/calibration_*_mira.yaml</code> and <code>app/livox/lio_bringup/Data/calibration_lidar_mira.yaml</code>.</p>
       </div>
       <div data-p="compute" hidden>
         <table class="spec"><tr><th>Component</th><th>Specification</th></tr>
-          <tr class="link" data-focus="jetson"><td>Companion computer ⬡</td><td>NVIDIA Jetson Orin NX, JetPack 6.x (L4T r36), Ubuntu 22.04, ROS 2 Humble. Runs LIO, the behavior tree, trajectory generation and the SAM3 INT8 TensorRT engine.</td></tr>
-          <tr class="link" data-focus="electronics"><td>Flight controller ⬡</td><td>Pixhawk-class board; firmware built for <code>px4_fmu-v6c_default</code> with the RAPTOR module, on PX4 1.14 (v1.14.0 base).</td></tr>
-          <tr><td>ROS 2 ↔ PX4 link</td><td>Micro XRCE-DDS Agent v2.4.3 over serial on the vehicle, UDP in simulation.</td></tr>
-          <tr><td>State estimate</td><td>FAST-LIO odometry on <code>/lio/odometry</code> is forwarded to PX4 as <code>/fmu/in/vehicle_visual_odometry</code>.</td></tr>
+          <tr class="link" data-focus="jetson"><td>Companion computer ⬡</td><td>NVIDIA Jetson Orin NX 16 GB, JetPack 6.x (L4T r36), Ubuntu 22.04. ROS 2 and the Micro XRCE-DDS agent run in Docker. In the mission stack it also runs LIO, the behavior tree, trajectory generation and the SAM3 INT8 TensorRT engine.</td></tr>
+          <tr class="link" data-focus="electronics"><td>Flight controller ⬡</td><td>Pixhawk 6C Mini (STM32H743) running PX4 1.14; the firmware target is <code>px4_fmu-v6c_default</code>, with the RAPTOR module in the mission stack. Any board with the needed serial interfaces can replace it.</td></tr>
+          <tr><td>ROS 2 ↔ PX4 link</td><td>Micro XRCE-DDS over a serial link, agent v2.4.3; UDP in simulation. Median companion-to-autopilot latency 0.02 ms in the paper's flights.</td></tr>
+          <tr><td>State estimate</td><td>Any source that publishes ROS 2 odometry is mapped to the PX4 <code>VehicleOdometry</code> message for EKF2. The paper flew with OptiTrack; this repository adds FAST-LIO on <code>/lio/odometry</code>, forwarded as <code>/fmu/in/vehicle_visual_odometry</code>.</td></tr>
         </table>
       </div>
       <div data-p="payload" hidden>
@@ -150,13 +170,13 @@
       </div>
       <div data-p="frame" hidden>
         <table class="spec"><tr><th>Item</th><th>Specification</th></tr>
-          <tr class="link" data-focus="frame"><td>Frame ⬡</td><td>Carbon plates joined by steel spacers, with white supports for the Jetson and the camera module.</td></tr>
-          <tr class="link" data-focus="guard"><td>Propeller guard ⬡</td><td>One-piece carbon guard. URDF collision box 0.329 × 0.294 × 0.118 m.</td></tr>
-          <tr class="link" data-focus="motors"><td>Motors ⬡</td><td>Four 2107.5 motors (CAD part name). The simulated motor model uses a thrust constant of 8.55e-6 and time constants of 12.5 ms (up) and 25 ms (down).</td></tr>
-          <tr class="link" data-focus="props"><td>Propellers ⬡</td><td>Four red props, two CW and two CCW: rotors 0 and 1 spin counter-clockwise, rotors 2 and 3 clockwise.</td></tr>
-          <tr><td>ESC</td><td>Tekko32 F4 4-in-1 Mini 45 A, XT60 power connector (from the CAD assembly).</td></tr>
+          <tr class="link" data-focus="frame"><td>Frame ⬡</td><td>3D-printed PLA on a desktop FDM printer: a central avionics deck and four detachable arms, 15 % honeycomb infill and four perimeter walls. White supports hold the Jetson and the camera module in the CAD.</td></tr>
+          <tr class="link" data-focus="guard"><td>Propeller guard ⬡</td><td>Collision guard around the rotors. URDF collision box 0.329 × 0.294 × 0.118 m.</td></tr>
+          <tr class="link" data-focus="motors"><td>Motors ⬡</td><td>GEPRC SpeedX2 2107.5, 1960 KV. The simulated motor model uses a thrust constant of 8.55e-6 and time constants of 12.5 ms (up) and 25 ms (down).</td></tr>
+          <tr class="link" data-focus="props"><td>Propellers ⬡</td><td>T-Motor T5146. Two CW and two CCW: rotors 0 and 1 spin counter-clockwise, rotors 2 and 3 clockwise.</td></tr>
+          <tr><td>ESC and battery</td><td>Hobbywing XRotor 45 A 4-in-1 ESC; iFlight Fullsend Li-ion 6S 4000 mAh; direct battery connections with integrated BECs.</td></tr>
         </table>
-        <p class="note">Battery cell count and capacity are not recorded in the repository.</p>
+        <p class="note">Part names in the 3D viewer come from the CAD assembly and can differ from the bill of materials. The paper reports a thrust-to-weight ratio of about 5 and a diagonal span of 229 mm.</p>
       </div>
     </div>
   </div>
@@ -173,6 +193,7 @@
     <div class="diagram reveal"><svg id="pipe" viewBox="0 20 1000 480" role="img" aria-label="MIRA data pipeline"></svg></div>
     <div class="legend"><span><i style="background:var(--accent)"></i>data flowing</span><span><i style="background:#cfd3dc"></i>idle link</span><span>Click a block for details</span></div>
     <div class="infobox"><div class="card" id="pipe-info"></div><div class="card"><h4>Topics &amp; services</h4><ul id="pipe-topics"></ul></div></div>
+    <p class="note" style="text-align:center">Rates and latencies measured on this bridge are in <a href="#results">Results</a>.</p>
   </div>
 </section>
 
@@ -211,7 +232,44 @@
   </div>
 </section>
 
-<section id="missions">
+<section id="results">
+  <div class="wide">
+    <div class="sec-title reveal"><h2>Flight Results</h2></div>
+    <div class="col reveal"><p class="just">The characterization flights in the paper took place in an indoor GPS-denied volume with an OptiTrack PrimeX motion-capture system providing the pose. A 2.4 GHz remote controller served only as a kill switch: takeoff, hover, trajectory tracking and landing were autonomous. The vehicle flew a figure-8 of 0.30 m × 1.20 m under PX4's standard cascaded PID controllers, so the RAPTOR policy described above is not part of these measurements.</p></div>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card reveal"><h3>Communication latency <span class="badge blue">paper</span></h3>
+        <p>Log-scale bars. The serial Micro XRCE-DDS link adds very little; the external motion-capture bridge dominates because of a clock misalignment between the NatNet/ROS bridge and the host.</p>
+        <div class="bars">
+          <div class="brow"><span>Median</span><div class="btrack"><i style="--w:6%"></i></div><b>0.02 ms</b></div>
+          <div class="brow"><span>P95</span><div class="btrack"><i style="--w:58%"></i></div><b>5.34 ms</b></div>
+          <div class="brow"><span>P99</span><div class="btrack"><i style="--w:76%"></i></div><b>39.12 ms</b></div>
+          <div class="brow"><span>Mocap bridge, median</span><div class="btrack warn"><i style="--w:100%"></i></div><b>554 ms</b></div>
+        </div>
+        <p class="note">The first three rows are companion-to-autopilot latency; P95 and P99 reflect occasional uXRCE-DDS transport overhead.</p>
+      </div>
+      <div class="card reveal"><h3>Structural vibration <span class="badge blue">paper</span></h3>
+        <p>Standard deviation of the accelerometer signal for the 15 % infill PLA airframe, against the 2.0 m/s² reference adopted in the paper.</p>
+        <div class="bars">
+          <div class="brow"><span>Hover</span><div class="btrack"><i style="--w:46.3%"></i><em style="left:57.1%"></em></div><b>1.62</b></div>
+          <div class="brow"><span>Trajectory tracking</span><div class="btrack"><i style="--w:47.4%"></i><em style="left:57.1%"></em></div><b>1.66</b></div>
+          <div class="brow"><span>Touchdown</span><div class="btrack warn"><i style="--w:93.7%"></i><em style="left:57.1%"></em></div><b>3.28</b></div>
+        </div>
+        <p class="note">Values in m/s²; the dark tick marks the 2.0 m/s² reference. Free-flight values stay below it; the highest value occurs on touchdown. Takeoff vibration increased because of ground-effect turbulence.</p>
+      </div>
+    </div>
+    <div class="col reveal" style="margin-top:26px;max-width:900px">
+      <table class="spec"><tr><th>ROS 2 topic</th><th>Rate</th><th>Max gap</th></tr>
+        <tr><td>OptiTrack odometry (in)</td><td>173.6 Hz</td><td>175.9 ms</td></tr>
+        <tr><td>Sensor combined (IMU)</td><td>146.4 Hz</td><td>2060.4 ms</td></tr>
+        <tr><td>FMU odometry (out)</td><td>93.2 Hz</td><td>2053.0 ms</td></tr>
+        <tr><td>Vehicle local position</td><td>93.2 Hz</td><td>2053.3 ms</td></tr>
+      </table>
+      <p class="note">The shared gap of about 2060 ms across the four FMU topics is a single EKF2 reset event. Evaluation is confined to a controlled indoor environment; only the Jetson Orin NX companion was flight-validated, and the flights used motion-capture pose only.</p>
+    </div>
+  </div>
+</section>
+
+<section id="missions" class="alt">
   <div class="wide">
     <div class="sec-title reveal"><h2>Behavior-Tree Missions</h2></div>
     <div class="col reveal"><p class="just">The root of the tree is a selector: a safety branch first, then the flight plan, then idle. Flight plan A flies missions 1, 3 and 2, lands precisely on the pad and counts the dolls; plan B takes off, performs mission 4 and lands. Press play to step through a mission.</p></div>
@@ -227,7 +285,7 @@
   </div>
 </section>
 
-<section id="perception" class="alt">
+<section id="perception">
   <div class="wide">
     <div class="sec-title reveal"><h2>Perception</h2></div>
     <div class="col reveal"><p class="just">Perception is split into small nodes that the behavior tree starts and stops on demand, so inference only runs when a mission needs it. Text-prompted SAM3 does most of the work; a compact YOLO-pose network handles the gates.</p></div>
@@ -242,7 +300,7 @@
   </div>
 </section>
 
-<section id="architecture">
+<section id="architecture" class="alt">
   <div class="wide">
     <div class="sec-title reveal"><h2>Software Architecture</h2></div>
     <div class="col reveal"><p class="just">MIRA is organised as a hexagon. Mission logic sits in the middle and talks to the outside only through ports; ROS, PX4, cameras and models are adapters that can be swapped for in-memory fakes. A boundary test will fail the build if the core ever imports <code>rclpy</code>, <code>px4_msgs</code>, <code>cv2</code> or <code>gz</code>. The migration is under way: today the whole mission package still lives in <code>adapters/ros/imav_bt</code>.</p></div>
@@ -267,7 +325,7 @@ app/         <span class="c"># fast_lio, livox, raptor, URDF,</span>
   </div>
 </section>
 
-<section id="simulation" class="alt">
+<section id="simulation">
   <div class="wide">
     <div class="sec-title reveal"><h2>Simulation</h2></div>
     <div class="col reveal"><p class="just">The simulator is Gazebo Harmonic with PX4 SITL built from the same pinned firmware fork as the vehicle, so the behavior trees, the trajectory generator and the policy interface are exercised exactly as they fly. Run it headless for fast iteration.</p></div>
@@ -279,7 +337,7 @@ app/         <span class="c"># fast_lio, livox, raptor, URDF,</span>
   </div>
 </section>
 
-<section id="start">
+<section id="start" class="alt">
   <div class="col">
     <div class="sec-title reveal"><h2>Get Started</h2></div>
     <div class="reveal">
@@ -302,15 +360,52 @@ ros2 service call /imav_bt/abort std_srvs/srv/Trigger   <span class="c"># land n
   </div>
 </section>
 
-<section id="contact" class="alt">
-  <div class="col reveal" style="text-align:center">
-    <div class="sec-title"><h2>Contact</h2></div>
-    <p>MIRA is developed by the Mobile Robotics Group at the University of São Paulo. Questions, bug reports and collaboration proposals are welcome as <a href="https://github.com/EESC-LabRoM/mira/issues">GitHub issues</a>.</p>
+<section id="related">
+  <div class="col reveal">
+    <div class="sec-title"><h2>From the Same Team</h2></div>
+    <div class="card">
+      <h3>VLN on the Fly <span class="badge grey">IMAV 2026</span></h3>
+      <p>An onboard vision-language navigation stack for aerial robots. The drone navigates toward an object named in a language instruction, such as “go to the trash bin”: a quantized vision-language model picks an image region, depth gives a 3D goal, EGO-Planner plans a path, and a pretrained RAPTOR policy on the flight controller follows it. The vision-language model and the planner run on a Jetson Orin NX.</p>
+      <p style="margin:0"><a href="https://vln-on-the-fly.github.io/">Project page</a> · <a href="https://arxiv.org/abs/2609.20191">Paper</a> · <a href="https://github.com/peDrontonio/VLNontheFly">Code</a> · <a href="https://www.youtube.com/watch?v=Om3usIreKDk">Flight video</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="citation" class="alt">
+  <div class="col reveal">
+    <div class="sec-title"><h2>Citation</h2></div>
+    <p>If you use MIRA in academic work, please cite the paper:</p>
+<pre class="code"><button>copy</button>@article{deoliveira2026mira,
+  title   = {MIRA: A Modular Open-Source Micro-UAV for Indoor Research},
+  author  = {de Oliveira, Lucas K. and Tommaselli, Felipe and Marsicano, Jo{\~a}o Aires and
+             Tayar, Marco S. and Saraiva, Pedro A. R. and Capezzuto, Gianluca and
+             Godoy, Ricardo V. and Becker, Marcelo},
+  journal = {arXiv preprint arXiv:2607.11785},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2607.11785}
+}</pre>
+    <p>For the navigation stack:</p>
+<pre class="code"><button>copy</button>@inproceedings{tayar2026vlnonthefly,
+  title     = {VLN on the Fly: An Onboard Vision-Language Navigation Stack for Aerial Robots},
+  author    = {Tayar, Marco S. and Tommaselli, Felipe and Capezzuto, Gianluca and
+               Saraiva, Pedro Antonio Rabelo and de Freitas, Pedro H. V. and Kido, Lucas and
+               Sonego, Guilherme and Godoy, Ricardo V. and Becker, Marcelo},
+  booktitle = {International Micro Air Vehicle Conference (IMAV)},
+  year      = {2026}
+}</pre>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="col reveal">
+    <div class="sec-title"><h2>Acknowledgments</h2></div>
+    <p class="just">This work was supported by the São Paulo Research Foundation (FAPESP), grants #2025/20858-7, #2025/08520-0 and #2025/22381-3, and by Petróleo Brasileiro S/A (Petrobras), using resources from the ANP R&amp;D clause, in partnership with the University of São Paulo (USP) and the Fundação de Apoio à Física e à Química (FAFQ), under cooperation agreements #2023/00016-6 and #2023/00013-7.</p>
+    <p class="just">Questions, bug reports and collaboration proposals are welcome as <a href="https://github.com/EESC-LabRoM/mira/issues">GitHub issues</a>.</p>
   </div>
 </section>
 
 </main>
-<footer>MIRA · Mobile Robotics Group, University of São Paulo · <a href="https://github.com/EESC-LabRoM/mira">source</a> · 3D viewer built with <a href="https://threejs.org">three.js</a></footer>
+<footer>MIRA · University of São Paulo (USP), Brazil · <a href="https://arxiv.org/abs/2607.11785">paper</a> · <a href="https://github.com/EESC-LabRoM/mira">source</a> · 3D viewer built with <a href="https://threejs.org">three.js</a></footer>
 
 <script type="module" src="js/main.js"></script>
 </body>

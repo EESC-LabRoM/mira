@@ -1,7 +1,11 @@
 <div align="center">
   <img src="site/assets/favicon.svg" width="72" alt="MIRA logo">
   <h1>MIRA: Modular Indoor Research Architecture</h1>
-  <b>Open-source ROS 2 and PX4 quadrotor for autonomous indoor flight</b>
+  <b>An open-source micro-UAV for indoor research</b>
+  <br>
+  Marco S. Tayar*, Felipe Tommaselli*, Gianluca Capezzuto*, Pedro Antonio Rabelo Saraiva*, Pedro H. V. de Freitas, Lucas Kido, Guilherme Sonego, Ricardo V. Godoy, Marcelo Becker
+  <br>
+  University of São Paulo (USP), Brazil &nbsp;·&nbsp; *Equal contributions
   <br><br>
   <img src="https://img.shields.io/badge/ROS_2-Humble-22314E?logo=ros&logoColor=white" alt="ROS 2 Humble">
   <img src="https://img.shields.io/badge/PX4-1.14-1a73e8" alt="PX4 1.14">
@@ -11,14 +15,18 @@
   <img src="site/assets/media/mira-turntable.gif" width="420" alt="MIRA turntable">
   <img src="site/assets/media/mira-explode.gif" width="420" alt="MIRA exploded assembly">
   <br>
+  <a href="https://arxiv.org/abs/2607.11785">Paper</a>
+  &nbsp;·&nbsp;
   <a href="https://eesc-labrom.github.io/mira/">Project page</a>
   &nbsp;·&nbsp;
   <a href="https://eesc-labrom.github.io/mira/#mechanical">Interactive 3D model</a>
   &nbsp;·&nbsp;
+  <a href="https://vln-on-the-fly.github.io/">VLN on the Fly</a>
+  &nbsp;·&nbsp;
   <a href="#install">Get started</a>
 </div>
 
-**MIRA** is a co-designed hardware and software stack for autonomous indoor quadrotor flight, developed at the [Mobile Robotics Group](https://github.com/EESC-LabRoM) of the University of São Paulo for the IMAV competition. It combines a propeller-guarded airframe with a Jetson companion computer, a Livox Mid-360 LiDAR, down and front cameras and a thermal array, a PX4 flight controller running a reinforcement-learning flight policy, and a behavior-tree mission layer. The same code flies in Gazebo Harmonic with PX4 SITL and on the vehicle.
+**MIRA** (Modular Indoor Research Architecture) is an open-source micro-UAV for indoor research, described in [this paper](https://arxiv.org/abs/2607.11785). The baseline is a replicable 3D-printed PLA airframe with detachable arms and a containerized low-level ROS 2 package that manages the companion-to-autopilot bridge over Micro XRCE-DDS. It is a white-box design: the companion computer, the flight controller and the other subsystems can be replaced without firmware refactoring. This repository also carries the mission stack the team flies at IMAV: a Livox Mid-360 and FAST-LIO, down and front cameras and a thermal array, a PX4 flight controller running a reinforcement-learning flight policy, and a behavior-tree mission layer. The same code flies in Gazebo Harmonic with PX4 SITL and on the vehicle.
 
 # What's in it for you?
 
@@ -64,9 +72,27 @@ docker/
 site/                      project page (GitHub Pages)
 ```
 
-# Credits
+# Credits and citation
+
+MIRA is developed by the Mobile Robotics Group at the University of São Paulo (USP). If you use it in academic work, please cite the paper:
+
+```bibtex
+@article{deoliveira2026mira,
+  title   = {MIRA: A Modular Open-Source Micro-UAV for Indoor Research},
+  author  = {de Oliveira, Lucas K. and Tommaselli, Felipe and Marsicano, Jo{\~a}o Aires and
+             Tayar, Marco S. and Saraiva, Pedro A. R. and Capezzuto, Gianluca and
+             Godoy, Ricardo V. and Becker, Marcelo},
+  journal = {arXiv preprint arXiv:2607.11785},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2607.11785}
+}
+```
+
+For the language-guided navigation stack built by the same team, see [VLN on the Fly](https://vln-on-the-fly.github.io/) ([paper](https://arxiv.org/abs/2609.20191), [code](https://github.com/peDrontonio/VLNontheFly)).
 
 MIRA builds on [PX4](https://github.com/PX4/PX4-Autopilot), [FAST-LIO](https://github.com/hku-mars/FAST_LIO), [livox_ros_driver2](https://github.com/Livox-SDK/livox_ros_driver2), [RL-tools](https://github.com/rl-tools/rl-tools), [SAM 3](https://github.com/facebookresearch/sam3), [py_trees](https://github.com/splintered-reality/py_trees) and [three.js](https://threejs.org) for the project page.
+
+This work was supported by the São Paulo Research Foundation (FAPESP), grants #2025/20858-7, #2025/08520-0 and #2025/22381-3, and by Petrobras, using resources from the ANP R&D clause, in partnership with USP and FAFQ, under cooperation agreements #2023/00016-6 and #2023/00013-7.
 
 # Install
 
