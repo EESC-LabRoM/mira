@@ -21,6 +21,8 @@
   &nbsp;·&nbsp;
   <a href="https://eesc-labrom.github.io/mira/#mechanical">Interactive 3D model</a>
   &nbsp;·&nbsp;
+  <a href="https://eesc-labrom.github.io/mira/hardware-guide/">Hardware Guide</a>
+  &nbsp;·&nbsp;
   <a href="https://vln-on-the-fly.github.io/">VLN on the Fly</a>
   &nbsp;·&nbsp;
   <a href="#install">Get started</a>

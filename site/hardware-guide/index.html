@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRA Hardware Guide</title>
+<meta name="description" content="What to buy and what to print to build a MIRA micro-UAV: bill of materials with prices and links.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="plain">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect x="29" y="12" width="6" height="40" rx="3" fill="#141b2d" transform="rotate(45 32 32)"/>
+    <rect x="29" y="12" width="6" height="40" rx="3" fill="#141b2d" transform="rotate(-45 32 32)"/>
+    <circle cx="13" cy="13" r="9" fill="none" stroke="#e5322d" stroke-width="3.5"/>
+    <circle cx="51" cy="13" r="9" fill="none" stroke="#e5322d" stroke-width="3.5"/>
+    <circle cx="13" cy="51" r="9" fill="none" stroke="#e5322d" stroke-width="3.5"/>
+    <circle cx="51" cy="51" r="9" fill="none" stroke="#e5322d" stroke-width="3.5"/>
+    <circle cx="32" cy="32" r="6.5" fill="#e5322d"/>
+  </symbol>
+</svg>
+
+<div class="plainbar">
+  <a class="b" href="../"><svg><use href="#logo"/></svg>MIRA</a>
+  <span><a href="../#hardware">Hardware overview</a> &nbsp;·&nbsp; <a href="https://github.com/EESC-LabRoM/mira">GitHub</a> &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2607.11785">Paper</a></span>
+</div>
+
+<main>
+<section class="hero" style="padding-bottom:10px">
+  <h1><span class="a">MIRA</span> Hardware Guide</h1>
+  <p class="sub">What to buy and what to print to build a MIRA, with the prices and links we used.</p>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wide">
+    <div class="sec-title"><h2>Bill of Materials</h2></div>
+    <div class="col"><p class="just">One vehicle needs the parts below. Prices are Brazilian prices in Brazilian reais (BRL), as listed on the product page and without shipping or import fees. The links are the shops we compared; availability and prices change.</p></div>
+    <div style="max-width:960px;margin:24px auto 0">
+      <table class="spec wide">
+        <tr><th>Component</th><th>Model</th><th class="num">Qty</th><th class="num">Unit price (BRL)</th><th>Where to buy</th></tr>
+        <tr class="grp"><td colspan="5">Flight core</td></tr>
+        <tr><td>Motors</td><td>GEPRC SpeedX2 2207, 1960 KV</td><td class="num">4</td><td class="num">175.90</td><td><div class="links"><a href="https://geprc.com/product/geprc-speedx2-2207-1960kv-2050kv-motor/">geprc.com</a><a href="https://produto.mercadolivre.com.br/MLB-6968879566-geprc-speedx2-2207-19602050kv-6s-4-5-polegadas-fpv-racing-m-_JM">Mercado Livre</a><a href="https://pt.aliexpress.com/item/1005006014927316.html">AliExpress</a></div></td></tr>
+        <tr><td>Propellers</td><td>Gemfan Hurricane 51477-3, three blades (pack of 4)</td><td class="num">1</td><td class="num">15.00</td><td><div class="links"><a href="https://newbeedrone.com/products/gemfan-hurricane-jb-51477-3-blade-prop">NewBeeDrone</a></div></td></tr>
+        <tr><td>4-in-1 ESC</td><td>Hobbywing XRotor Micro 65A G2 4in1 (BLHeli32 / AM32)</td><td class="num">1</td><td class="num">898.47</td><td><div class="links"><a href="https://www.hobbywing.com/en/products/xrotor-fpv-g2-65a-4in1-esc268">Hobbywing</a><a href="https://www.amazon.com.br/HOBBYWING-Xrotor-FPV-65A-4in1/dp/B0BXQPVLQ1">Amazon BR</a><a href="https://mad-motor.com/products/hobbywing-xrotor-g2-65a-blheli32-4-in-1-esc">Mad Motor</a></div></td></tr>
+        <tr><td>Flight controller</td><td>Holybro Pixhawk 6C Mini</td><td class="num">1</td><td class="num">750.00</td><td><div class="links"><a href="https://holybro.com/products/pixhawk-6c-mini">Holybro</a></div></td></tr>
+        <tr class="grp"><td colspan="5">Compute and sensing</td></tr>
+        <tr><td>Companion computer</td><td>NVIDIA Jetson Orin NX with a Seeed Studio carrier board</td><td class="num">1</td><td class="num">12,999.00</td><td><div class="links"><a href="https://br.mouser.com/new/seeed-studio/seeed-nvidia-jetson-orin-nx-modules/">Mouser</a><a href="https://www.newark.com/pt-BR/seeed-studio/110110145/recomputer-j4012-edge-ai-device/dp/74AK7857">Newark</a></div></td></tr>
+        <tr><td>LiDAR</td><td>Livox Mid-360</td><td class="num">1</td><td class="num">20,600.10</td><td><div class="links"><a href="https://www.livoxtech.com/mid-360">Livox</a><a href="https://robu.in/product/livox-mid-360-line-16-v1-2-laser-detection-rangefinder/">Robu</a></div></td></tr>
+        <tr><td>Stereo camera</td><td>Intel RealSense D435i</td><td class="num">1</td><td class="num">5,945.40</td><td><div class="links"><a href="https://store.realsenseai.com/buy-intel-realsense-depth-camera-d435i.html">RealSense</a><a href="https://www.amazon.com.br/Intel-RealSense-C%C3%A2mera-Profundidade-D435i/dp/B07MWR2YJB">Amazon BR</a><a href="https://www.mercadolivre.com.br/intel-realsense-depth-camera-d435i/up/MLBU1971076225">Mercado Livre</a></div></td></tr>
+        <tr class="grp"><td colspan="5">Radio and payload</td></tr>
+        <tr><td>Radio receiver</td><td>ExpressLRS 2.4 GHz receiver (for example RadioMaster RP3)</td><td class="num">1</td><td class="num">34.50</td><td><div class="links"><a href="https://radiomasterrc.com/collections/elrs-receivers/products/rp3-expresslrs-2-4ghz-nano-receiver">RadioMaster</a><a href="https://www.mercadolivre.com.br/receptor-elrs-24g-pwm-e-crsf-de-7-canais--expresslrs/up/MLBU3100505120">Mercado Livre</a><a href="https://www.amazon.com.br/RadioMaster-RP1-2-4ghz-ExpressLRS-Receiver/dp/B0DYHNFRP9">Amazon BR</a></div></td></tr>
+        <tr><td>Cone-release servo</td><td>TowerPro MG996R, metal gears</td><td class="num">1</td><td class="num">52.25</td><td><div class="links"><a href="https://www.robocore.net/atuador/servo-towerpro-mg996r-metalico">RoboCore</a><a href="https://www.amazon.com.br/Servo-Mg996r-11kgf-cm-Engrenagens-Met%C3%A1licas/dp/B0BZDNFZL6">Amazon BR</a><a href="https://www.casadarobotica.com/robotica/atuadores/servos/servo-digital-360-graus-mg996r-11kg-alto-torque-engrenagem-de-metal">Casa da Robótica</a></div></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wide">
+    <div class="sec-title"><h2>Also Required</h2></div>
+    <div class="col"><p class="just">These parts are needed to fly and to run the full mission stack. They are not in the purchase sheet above, so no price or link is listed yet.</p></div>
+    <div style="max-width:960px;margin:24px auto 0">
+      <table class="spec wide">
+        <tr><th>Component</th><th>Model or note</th></tr>
+        <tr><td>Battery</td><td>iFlight Fullsend Li-ion, 6S, 4000 mAh (the paper lists US$50)</td></tr>
+        <tr><td>12S BEC</td><td>Matek 12S Pro, with XT60 to XT30 battery adapters</td></tr>
+        <tr><td>Down camera</td><td>Arducam IMX219 on the MIPI CSI port, with its flat cable</td></tr>
+        <tr><td>Thermal camera</td><td>MLX90640 on I²C: the thermal driver in this repository supports this sensor, not the MLX90641</td></tr>
+        <tr><td>Flight-controller storage and cabling</td><td>microSD card for the Pixhawk, Pixhawk to Jetson serial cable, Livox Mid-360 power and Ethernet harness</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <div class="sec-title"><h2>3D-Printed Parts</h2></div>
+    <div class="col"><p class="just">The airframe is printed in PLA on a desktop FDM printer with a 15 % honeycomb infill and four perimeter walls, as described in the paper. The CAD files are in the repository as <a href="https://github.com/EESC-LabRoM/mira/tree/main/app/urdf/3D_models">Fusion 360 and STEP files</a>.</p></div>
+    <div style="max-width:960px;margin:24px auto 0">
+      <table class="spec wide">
+        <tr><th>Part</th><th class="num">Qty</th></tr>
+        <tr><td>Frame: avionics deck and four detachable arms</td><td class="num">1</td></tr>
+        <tr><td>Propeller guard</td><td class="num">1</td></tr>
+        <tr><td>Camera support</td><td class="num">1</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>MIRA · University of São Paulo (USP), Brazil · <a href="../">project page</a> · <a href="https://github.com/EESC-LabRoM/mira">source</a></footer>
+</body>
+</html>
