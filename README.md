@@ -1,8 +1,51 @@
-# MIRA
+<div align="center">
+  <img src="site/assets/favicon.svg" width="72" alt="MIRA logo">
+  <h1>MIRA: Modular Indoor Research Architecture</h1>
+  <b>Open-source ROS 2 and PX4 quadrotor for autonomous indoor flight</b>
+  <br><br>
+  <img src="https://img.shields.io/badge/ROS_2-Humble-22314E?logo=ros&logoColor=white" alt="ROS 2 Humble">
+  <img src="https://img.shields.io/badge/PX4-1.14-1a73e8" alt="PX4 1.14">
+  <img src="https://img.shields.io/badge/Gazebo-Harmonic-f58220" alt="Gazebo Harmonic">
+  <img src="https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white" alt="Ubuntu 22.04">
+  <br><br>
+  <img src="site/assets/media/mira-turntable.gif" width="420" alt="MIRA turntable">
+  <img src="site/assets/media/mira-explode.gif" width="420" alt="MIRA exploded assembly">
+  <br>
+  <a href="https://eesc-labrom.github.io/mira/">Project page</a>
+  &nbsp;·&nbsp;
+  <a href="https://eesc-labrom.github.io/mira/#mechanical">Interactive 3D model</a>
+  &nbsp;·&nbsp;
+  <a href="#install">Get started</a>
+</div>
 
-Monorepo for the IMAV mission stack, organised as a hexagon: mission logic in `core/`, ROS, PX4 and hardware in `adapters/`, messages and launch files in `interfaces/`, isolated code (estimators, RL training, URDF, PX4 pieces) in `app/`.
+**MIRA** is a co-designed hardware and software stack for autonomous indoor quadrotor flight, developed at the [Mobile Robotics Group](https://github.com/EESC-LabRoM) of the University of São Paulo for the IMAV competition. It combines a propeller-guarded airframe with a Jetson companion computer, a Livox Mid-360 LiDAR, down and front cameras and a thermal array, a PX4 flight controller running a reinforcement-learning flight policy, and a behavior-tree mission layer. The same code flies in Gazebo Harmonic with PX4 SITL and on the vehicle.
 
-The migration is in progress, so some placements are transitional: `adapters/ros/imav_bt` still holds the whole mission package, and `sim/imav_arena` holds the simulator until it moves to its own repository.
+# What's in it for you?
+
+The repository is a hexagon: mission logic in the middle, ROS, PX4 and hardware as adapters around it, and the estimators, RL training and vehicle description isolated in `app/`.
+
+* Missions
+  * Four IMAV missions written as [py_trees](https://github.com/splintered-reality/py_trees) behavior trees: obstacle course, dark room with doll counting, hot-spot detection with cone drop, and turbine-disc touch.
+  * Two flight plans (A: missions 1, 3 and 2 with precision landing; B: mission 4), a safety branch that lands on low battery or stale odometry, and an operator abort service.
+* Control
+  * A trajectory generator at 100 Hz with per-route speed and acceleration limits, a flight manager at 50 Hz, and a bridge to PX4 offboard setpoints.
+  * The RAPTOR foundation policy, trained with [RL-tools](https://github.com/rl-tools/rl-tools) and compiled into the PX4 firmware, as the inner loop.
+* Estimation
+  * [FAST-LIO](https://github.com/hku-mars/FAST_LIO) LiDAR-inertial odometry fed to PX4 EKF2 as external vision, with an OptiTrack bridge as an alternative.
+* Perception
+  * Text-prompted SAM3 with TensorRT, PyTorch and tracking backends, a thermal-aided hot-spot detector, a doll counter, a YOLO-pose gate detector and a disc detector.
+* Payload
+  * Servo cone release and a WS2812 LED strip on the Jetson.
+* Simulation
+  * Gazebo Harmonic arenas with the MIRA model, PX4 SITL from the pinned firmware fork, and a ground-truth gate detector for testing without the network.
+* Hardware
+  * Fusion 360 and STEP CAD, URDF with meshes and the calibrated sensor poses.
+
+The [project page](https://eesc-labrom.github.io/mira/) walks through the mechanical design, the hardware, the data pipeline and the controller with interactive animations. Its source is in [`site/`](site).
+
+# Repository layout
+
+The migration to the hexagon is in progress, so some placements are transitional: `adapters/ros/imav_bt` still holds the whole mission package, and `sim/imav_arena` holds the simulator until it moves to its own repository.
 
 ```
 adapters/ros/imav_bt       mission package, split into core and adapters in later phases
@@ -18,15 +61,20 @@ app/bridges                localization_bridge
 app/raptor                 RL training, PX4 external modules
 app/urdf                   mira_description, 3D_models
 docker/
+site/                      project page (GitHub Pages)
 ```
+
+# Credits
+
+MIRA builds on [PX4](https://github.com/PX4/PX4-Autopilot), [FAST-LIO](https://github.com/hku-mars/FAST_LIO), [livox_ros_driver2](https://github.com/Livox-SDK/livox_ros_driver2), [RL-tools](https://github.com/rl-tools/rl-tools), [SAM 3](https://github.com/facebookresearch/sam3), [py_trees](https://github.com/splintered-reality/py_trees) and [three.js](https://threejs.org) for the project page.
+
+# Install
 
 Clone with submodules:
 
 ```bash
-git clone --recurse-submodules <repository-url> ~/MIRA
+git clone --recurse-submodules https://github.com/EESC-LabRoM/mira.git ~/MIRA
 ```
-
-## Install
 
 Ubuntu 22.04, ROS 2 Humble, Gazebo Harmonic. Once per machine:
 
@@ -70,7 +118,7 @@ cmake --build build --target install
 
 Policy training and firmware builds run in Docker and need none of the above.
 
-## Gazebo
+# Gazebo
 
 On the configured workstation, run this in each new terminal:
 
@@ -142,7 +190,7 @@ ros2 launch imav_bt mission1_sitl.launch.py --show-args
 
 `Ctrl+C` stops the simulation.
 
-## Physical UAV
+# Physical UAV
 
 Mission commands only, startup commands will be added separately (@peDrontonio and @marcotayar). These assume the ROS environment, PX4 connection, estimator and sensor drivers are already running. Do not run EGO-Planner alongside this mission.
 
@@ -195,3 +243,7 @@ ROS processes, it does not land.
 ```bash
 ros2 launch imav_bt mission1_physical.launch.py --show-args
 ```
+
+# License
+
+The package manifests declare the MIT license. There is no top-level license file yet; third-party components keep their own licenses (see the `LICENSE` file in each folder, for example `app/fast_lio` and `app/raptor`).

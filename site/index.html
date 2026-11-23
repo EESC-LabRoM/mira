@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRA: Modular Indoor Research Architecture</title>
+<meta name="description" content="MIRA is an open ROS 2 and PX4 indoor quadrotor with onboard LiDAR-inertial odometry, SAM3 perception, behavior-tree missions and an RL flight policy.">
+<meta property="og:title" content="MIRA">
+<meta property="og:description" content="An open ROS 2 and PX4 indoor quadrotor: LiDAR-inertial odometry, SAM3 perception, behavior-tree missions and an RL flight policy.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/mira.webp">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect x="29" y="12" width="6" height="40" rx="3" fill="#141b2d" transform="rotate(45 32 32)"/>
+    <rect x="29" y="12" width="6" height="40" rx="3" fill="#141b2d" transform="rotate(-45 32 32)"/>
+    <circle cx="13" cy="13" r="9" fill="none" stroke="#e5322d" stroke-width="3.5"/>
+    <circle cx="51" cy="13" r="9" fill="none" stroke="#e5322d" stroke-width="3.5"/>
+    <circle cx="13" cy="51" r="9" fill="none" stroke="#e5322d" stroke-width="3.5"/>
+    <circle cx="51" cy="51" r="9" fill="none" stroke="#e5322d" stroke-width="3.5"/>
+    <circle cx="32" cy="32" r="6.5" fill="#e5322d"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 16 16"><path d="M8 0 1 3.5v9L8 16l7-3.5v-9L8 0zm0 1.8 4.6 2.3L8 6.4 3.4 4.1 8 1.8zM2.5 5.3l4.8 2.4v6.6l-4.8-2.4V5.3zm6.2 9V7.7l4.8-2.4v6.6l-4.8 2.4z"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 16 16"><path d="M1 2h5v4H1V2zm9 0h5v4h-5V2zM5.5 10h5v4h-5v-4zM3.5 6v2h9V6h-1v1h-3.5V6h-1v1H4.5V6h-1z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5L3 1.5z"/></symbol>
+</svg>
+
+<nav class="sidebar" id="nav">
+  <a href="#home">Home</a>
+  <a href="#overview">Overview</a>
+  <a href="#mechanical">Mechanical design</a>
+  <a href="#hardware">Hardware</a>
+  <a href="#pipeline">Data pipeline</a>
+  <a href="#controller">Controller</a>
+  <a href="#missions">Missions</a>
+  <a href="#perception">Perception</a>
+  <a href="#architecture">Software</a>
+  <a href="#simulation">Simulation</a>
+  <a href="#start">Get started</a>
+  <a href="#contact">Contact</a>
+</nav>
+<nav class="topbar" id="topbar"></nav>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="brand">
+    <svg class="logo"><use href="#logo"/></svg>
+    <h1><span class="a">MIRA</span>: Modular Indoor Research Architecture</h1>
+  </div>
+  <p class="sub">An open ROS 2 and PX4 quadrotor for autonomous indoor missions, with onboard LiDAR-inertial odometry, SAM3 perception and a reinforcement-learning flight policy.</p>
+  <p class="affil"><b>Mobile Robotics Group</b> · University of São Paulo, Brazil</p>
+  <div class="pills">
+    <a class="pill" href="https://github.com/EESC-LabRoM/mira"><svg><use href="#i-github"/></svg>GitHub</a>
+    <a class="pill" href="#mechanical"><svg><use href="#i-cube"/></svg>3D viewer</a>
+    <a class="pill" href="#pipeline"><svg><use href="#i-flow"/></svg>Data pipeline</a>
+    <a class="pill" href="#start"><svg><use href="#i-play"/></svg>Get started</a>
+  </div>
+  <div class="hero-stage reveal">
+    <img src="assets/mira.webp" alt="Render of the MIRA quadrotor: carbon-fibre frame with propeller guards, red propellers and the Jetson compute module" width="1920" height="1080">
+    <span class="tag">CAD render · Fusion 360</span>
+  </div>
+</section>
+
+<section id="overview" class="alt">
+  <div class="col reveal">
+    <div class="sec-title"><h2>Overview</h2></div>
+    <p class="just lead">MIRA is a four-rotor, propeller-guarded research quadrotor built around a PX4 flight controller and a Jetson companion computer. A Livox Mid-360 LiDAR and FAST-LIO provide onboard odometry, so the vehicle does not depend on motion capture. A down-looking and a forward camera feed SAM3-based perception, and an MLX90640 thermal array finds hot objects. Mission logic is a py_trees behavior tree that ticks at 10 Hz and drives a trajectory generator; its setpoints reach a RAPTOR reinforcement-learning policy that runs inside PX4.</p>
+    <p class="just">The same stack runs unchanged against PX4 SITL and Gazebo Harmonic. The code is organised as a hexagonal architecture, so mission logic stays free of ROS, PX4 and hardware details. The vehicle was developed for the IMAV indoor micro air vehicle competition.</p>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><div class="n">4<small>missions</small></div><p>Implemented as behavior trees for the IMAV arena.</p></div>
+    <div class="stat"><div class="n">10<small>Hz</small></div><p>Behavior-tree tick; trajectory generator at 100 Hz.</p></div>
+    <div class="stat"><div class="n">500<small>Hz</small></div><p>Policy inference rate inside PX4 (control interval 100 Hz).</p></div>
+    <div class="stat"><div class="n">≈1.1<small>kg</small></div><p>Estimated take-off mass from the CAD, LiDAR included.</p></div>
+  </div>
+</section>
+
+<section id="mechanical">
+  <div class="wide reveal">
+    <div class="sec-title"><h2>Mechanical Design</h2></div>
+    <div class="col">
+      <p class="just">The airframe is a carbon-fibre frame inside a one-piece propeller guard, with the rotors 0.175 m apart along the body x axis and 0.14 m along y. Everything below is loaded from the same STL meshes that the simulator uses, expressed in the <code>base_link</code> frame (x forward, y left, z up). Drag to orbit, scroll to zoom, and use the slider to explode the assembly.</p>
+    </div>
+    <div class="viewer" id="viewer" style="margin-top:26px">
+      <div class="loading" id="viewer-loading">Loading meshes…</div>
+      <div class="panel p-top">
+        <label class="switch">Explode <input type="range" id="v-explode" min="0" max="100" value="0"></label>
+        <label class="switch"><input type="checkbox" id="v-spin" checked> Spin propellers</label>
+        <label class="switch"><input type="checkbox" id="v-rotate" checked> Auto-rotate</label>
+        <label class="switch"><input type="checkbox" id="v-sensors"> Sensor fields of view</label>
+        <label class="switch"><input type="checkbox" id="v-axes"> Frames</label>
+      </div>
+      <span class="hint">drag · scroll · right-drag to pan</span>
+    </div>
+    <div class="chips" id="v-chips"></div>
+    <div class="partinfo">
+      <div class="card" id="v-info"></div>
+      <div class="card">
+        <h4>Mass budget <span class="badge grey">estimated</span></h4>
+        <p style="font-size:13px;margin:0 0 8px">No weights are stored in the repository: the values below are the <code>MASS_KG</code> estimates used to build the URDF inertials.</p>
+        <div id="v-mass"></div>
+      </div>
+    </div>
+    <p class="note" style="text-align:center">CAD sources: <a href="https://github.com/EESC-LabRoM/mira/tree/main/app/urdf/3D_models">Fusion 360 and STEP files</a> · URDF and meshes: <a href="https://github.com/EESC-LabRoM/mira/tree/main/app/urdf/mira_description">mira_description</a></p>
+  </div>
+</section>
+
+<section id="hardware" class="alt">
+  <div class="wide">
+    <div class="sec-title reveal"><h2>Hardware &amp; Specifications</h2></div>
+    <div class="col reveal"><p class="just">Select a subsystem to review its parts and the calibrated values the software uses. Rows marked with the cube open the part in the 3D viewer.</p></div>
+    <div class="tabs-wrap reveal"><div class="tabs" data-tabs="hw">
+      <button class="on" data-t="sensing">Sensing</button>
+      <button data-t="compute">Compute &amp; flight control</button>
+      <button data-t="payload">Payload</button>
+      <button data-t="frame">Frame &amp; propulsion</button>
+    </div></div>
+
+    <div class="col" data-pane="hw" style="max-width:900px">
+      <div data-p="sensing" class="reveal">
+        <table class="spec"><tr><th>Sensor</th><th>Specification</th></tr>
+          <tr class="link" data-focus="lidar"><td>LiDAR ⬡<br><small>Livox Mid-360</small></td><td>Mounted at (0.040, 0, 0.095) m with a 30° pitch and 180° yaw; native vertical field of view −7° to 52°. The IMU used by FAST-LIO is the Pixhawk's by default.</td></tr>
+          <tr class="link" data-focus="front"><td>Front camera ⬡<br><small>UVC, 640×480</small></td><td>fx 623.4, fy 621.9, cx 251.9, cy 245.2; plumb-bob distortion. Pose (0.177, 0, −0.0295) m, looking forward. 30 fps by default.</td></tr>
+          <tr class="link" data-focus="down"><td>Down camera ⬡<br><small>CSI, 1640×1232</small></td><td>fx 1272.0, fy 1291.3; horizontal field of view 65.6°. Captured through <code>nvarguscamerasrc</code> and GStreamer. Pose (0.0071, 0, −0.0375) m, pitched to look down.</td></tr>
+          <tr class="link" data-focus="thermal"><td>Thermal array ⬡<br><small>MLX90640 (I²C 0x33)</small></td><td>Field of view 55° × 35°; 4 Hz refresh, emissivity 0.95. A pixel counts as hot above 40 °C. Published as <code>/thermal/image</code> in °C.</td></tr>
+        </table>
+        <p class="note">Calibration files: <code>adapters/sensors/*/Data/calibration_*_mira.yaml</code> and <code>app/livox/lio_bringup/Data/calibration_lidar_mira.yaml</code>.</p>
+      </div>
+      <div data-p="compute" hidden>
+        <table class="spec"><tr><th>Component</th><th>Specification</th></tr>
+          <tr class="link" data-focus="jetson"><td>Companion computer ⬡</td><td>NVIDIA Jetson Orin NX, JetPack 6.x (L4T r36), Ubuntu 22.04, ROS 2 Humble. Runs LIO, the behavior tree, trajectory generation and the SAM3 INT8 TensorRT engine.</td></tr>
+          <tr class="link" data-focus="electronics"><td>Flight controller ⬡</td><td>Pixhawk-class board; firmware built for <code>px4_fmu-v6c_default</code> with the RAPTOR module, on PX4 1.14 (v1.14.0 base).</td></tr>
+          <tr><td>ROS 2 ↔ PX4 link</td><td>Micro XRCE-DDS Agent v2.4.3 over serial on the vehicle, UDP in simulation.</td></tr>
+          <tr><td>State estimate</td><td>FAST-LIO odometry on <code>/lio/odometry</code> is forwarded to PX4 as <code>/fmu/in/vehicle_visual_odometry</code>.</td></tr>
+        </table>
+      </div>
+      <div data-p="payload" hidden>
+        <table class="spec"><tr><th>Payload</th><th>Specification</th></tr>
+          <tr class="link" data-focus="cone"><td>Cone release ⬡</td><td>Servo on Jetson header J12 pin 32, software PWM at 50 Hz. The drop pulse is 800 µs within a 500–2000 µs safe range. The release is one-way and the servo stays unpowered until triggered. Service <code>/payload/drop_cone</code>. Release point (−0.185, 0, −0.035) m.</td></tr>
+          <tr><td>Indicator LEDs</td><td>WS2812 strip of 5 LEDs driven over SPI0.0. Services <code>leds_on</code> (dark-room lighting), <code>leds_off</code> and <code>blink_hotspot_led</code> (red, three blinks over a hot box).</td></tr>
+        </table>
+      </div>
+      <div data-p="frame" hidden>
+        <table class="spec"><tr><th>Item</th><th>Specification</th></tr>
+          <tr class="link" data-focus="frame"><td>Frame ⬡</td><td>Carbon plates joined by steel spacers, with white supports for the Jetson and the camera module.</td></tr>
+          <tr class="link" data-focus="guard"><td>Propeller guard ⬡</td><td>One-piece carbon guard. URDF collision box 0.329 × 0.294 × 0.118 m.</td></tr>
+          <tr class="link" data-focus="motors"><td>Motors ⬡</td><td>Four 2107.5 motors (CAD part name). The simulated motor model uses a thrust constant of 8.55e-6 and time constants of 12.5 ms (up) and 25 ms (down).</td></tr>
+          <tr class="link" data-focus="props"><td>Propellers ⬡</td><td>Four red props, two CW and two CCW: rotors 0 and 1 spin counter-clockwise, rotors 2 and 3 clockwise.</td></tr>
+          <tr><td>ESC</td><td>Tekko32 F4 4-in-1 Mini 45 A, XT60 power connector (from the CAD assembly).</td></tr>
+        </table>
+        <p class="note">Battery cell count and capacity are not recorded in the repository.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wide">
+    <div class="sec-title reveal"><h2>Data Pipeline</h2></div>
+    <div class="col reveal"><p class="just">Every stage is a ROS 2 node. On the vehicle, odometry comes from FAST-LIO; in simulation PX4 is aided by the Gazebo pose and the odometry is read back from PX4. Click any block to see its topics and services, and switch between the two modes.</p></div>
+    <div class="tabs-wrap reveal"><div class="tabs" id="pipe-mode">
+      <button class="on" data-m="phys">Vehicle</button>
+      <button data-m="sim">Simulation</button>
+    </div></div>
+    <div class="diagram reveal"><svg id="pipe" viewBox="0 20 1000 480" role="img" aria-label="MIRA data pipeline"></svg></div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>data flowing</span><span><i style="background:#cfd3dc"></i>idle link</span><span>Click a block for details</span></div>
+    <div class="infobox"><div class="card" id="pipe-info"></div><div class="card"><h4>Topics &amp; services</h4><ul id="pipe-topics"></ul></div></div>
+  </div>
+</section>
+
+<section id="controller" class="alt">
+  <div class="wide">
+    <div class="sec-title reveal"><h2>Controller</h2></div>
+    <div class="col reveal"><p class="just">Control is layered. The mission tree decides <em>what</em> to do, the trajectory generator turns a maneuver into a time-parameterised reference, and a thin node hands that reference to PX4, where the RAPTOR policy produces the four motor commands directly. The animation below runs the layers at their real relative rates, slowed down.</p></div>
+    <div class="stack reveal" id="stack" style="margin-top:26px">
+      <div class="layer" data-hz="10"><div class="hz">10 Hz<small>py_trees tick</small></div><div><h4>Mission behavior tree</h4><p>Safety, flight plan and idle branches; issues maneuver actions and goals. Battery below 25 % or stale odometry triggers an emergency landing.</p></div><div class="lane"></div></div>
+      <div class="layer" data-hz="100"><div class="hz">100 Hz<small>traj_gen_node</small></div><div><h4>Trajectory generator</h4><p>Time-parameterised paths with speed, acceleration and yaw-rate limits; publishes position, velocity and yaw as a <code>PositionCommand</code>.</p></div><div class="lane"></div></div>
+      <div class="layer" data-hz="50"><div class="hz">50 Hz<small>px4_flight_manager</small></div><div><h4>Flight manager</h4><p>Arms, takes off and lands through PX4 vehicle commands, streams the offboard control mode, and can hand the setpoint stream over to the trajectory generator.</p></div><div class="lane"></div></div>
+      <div class="layer" data-hz="100"><div class="hz">100 Hz<small>pos_cmd_to_raptor</small></div><div><h4>Setpoint bridge</h4><p>Converts the reference to a PX4 <code>TrajectorySetpoint</code> (NED) and forwards it only while PX4 is in offboard mode.</p></div><div class="lane"></div></div>
+      <div class="layer" data-hz="500"><div class="hz">500 Hz<small>RAPTOR in PX4</small></div><div><h4>RL policy</h4><p>A recurrent actor takes position, attitude, linear and angular velocity and its previous action, and outputs four motor commands. Native control interval 10 ms, intermediate inference every 2.5 ms.</p></div><div class="lane"></div></div>
+    </div>
+    <div class="scope reveal"><span>slow motion</span><input type="range" id="scope-speed" min="1" max="40" value="12"><span id="scope-label">12×</span></div>
+
+    <div class="grid g2 reveal" style="margin-top:34px">
+      <div class="card">
+        <h3>The policy</h3>
+        <div class="diagram" style="box-shadow:none;padding:0"><svg id="net" viewBox="0 0 440 200"></svg></div>
+        <p style="margin-top:10px">RAPTOR is a foundation policy trained with RL-tools on one thousand sampled quadrotor dynamics. The trained blob is compiled into the PX4 firmware as the <code>rl_tools_policy</code> module.</p>
+      </div>
+      <div class="card">
+        <h3>Activation</h3>
+        <p>The policy is gated by <code>RLT_ACTIV_SRC</code>. It disengages the moment PX4 leaves offboard mode, and a stale external setpoint (older than 300 ms) makes it hold.</p>
+        <table class="spec" style="box-shadow:none;font-size:13px">
+          <tr><th>Value</th><th>Source</th></tr>
+          <tr><td>0</td><td>AUX1 switch</td></tr>
+          <tr><td>1</td><td>MAVLink MANUAL_CONTROL button</td></tr>
+          <tr><td>2</td><td>Automatic in offboard above <code>RLT_AUTO_ALT</code> (1.5 m), gated by AUX1</td></tr>
+          <tr><td>3</td><td>Automatic, unattended</td></tr>
+        </table>
+        <p class="note">The simulation launch uses mode 2. The physical Mission 1 and Phase 4 launches set mode 0, leaving engagement to the AUX1 switch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="missions">
+  <div class="wide">
+    <div class="sec-title reveal"><h2>Behavior-Tree Missions</h2></div>
+    <div class="col reveal"><p class="just">The root of the tree is a selector: a safety branch first, then the flight plan, then idle. Flight plan A flies missions 1, 3 and 2, lands precisely on the pad and counts the dolls; plan B takes off, performs mission 4 and lands. Press play to step through a mission.</p></div>
+    <div class="diagram reveal" style="margin-top:22px"><svg id="bt" viewBox="0 0 1000 250" role="img" aria-label="Behavior tree structure"></svg></div>
+    <div class="tabs-wrap reveal" style="margin-top:26px"><div class="tabs" id="mission-tabs">
+      <button class="on" data-k="m1">Mission 1</button><button data-k="m2">Mission 2</button><button data-k="m3">Mission 3</button><button data-k="m4">Mission 4</button>
+    </div></div>
+    <div class="card reveal"><div class="mission-top">
+      <div><h3 id="m-title"></h3><p id="m-desc" style="margin-top:6px"></p><div class="mini" id="m-mini"></div>
+        <div class="player"><button class="btn" id="m-play">Pause</button><button class="btn" id="m-reset">Restart</button><div class="bar"><i id="m-bar"></i></div></div></div>
+      <div class="steps" id="m-steps"></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="perception" class="alt">
+  <div class="wide">
+    <div class="sec-title reveal"><h2>Perception</h2></div>
+    <div class="col reveal"><p class="just">Perception is split into small nodes that the behavior tree starts and stops on demand, so inference only runs when a mission needs it. Text-prompted SAM3 does most of the work; a compact YOLO-pose network handles the gates.</p></div>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/></svg></div><h3>SAM3 backends</h3><p>Text-prompted segmentation with a TensorRT INT8 engine on the Jetson, the reference PyTorch model off-board, and a plain-PyTorch tracking variant. Score threshold 0.30, NMS IoU 0.70. Takeoff is blocked if the engine is missing.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div><h3>Hot-spot detector</h3><p>SAM3 finds crates in the down camera and the MLX90640 reads their temperature. The score is the rise over the frame median in °C; detections are projected to the floor with the odometry and published as <code>/hotspot/detection</code>.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg></div><h3>Doll counter</h3><p>Sweeps the dark room at 1 Hz with the prompt “doll”, tracks hits across up to 48 frames and reports a count with confidence on <code>/dolls/detection</code>.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg></div><h3>Gate detector</h3><p>YOLO-pose on 320×320 frames (ONNX) finds the window, bar and tube corners; PnP turns them into a gate pose that the corrector uses to shift the surveyed waypoints.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Disc detector</h3><p>Segments the “brown circles” in the front camera and intersects the mask-centroid ray with the surveyed disc plane to produce <code>/sam3/target_disc</code>.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9"/><path d="M14 7h6v6"/></svg></div><h3>Simulated gates</h3><p>A ground-truth gate detector with 2–3 cm noise, 35 ms latency and a 45° field of view lets the missions be tested without the network.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="wide">
+    <div class="sec-title reveal"><h2>Software Architecture</h2></div>
+    <div class="col reveal"><p class="just">MIRA is organised as a hexagon. Mission logic sits in the middle and talks to the outside only through ports; ROS, PX4, cameras and models are adapters that can be swapped for in-memory fakes. A boundary test will fail the build if the core ever imports <code>rclpy</code>, <code>px4_msgs</code>, <code>cv2</code> or <code>gz</code>. The migration is under way: today the whole mission package still lives in <code>adapters/ros/imav_bt</code>.</p></div>
+    <div class="hex-wrap reveal" style="margin-top:26px">
+      <div class="diagram"><svg id="hex" viewBox="0 0 520 440"></svg></div>
+      <div>
+<pre class="code"><span class="c"># repository layout</span>
+core/        <span class="c"># domain, ports, tests (no ROS)</span>
+adapters/
+  ros/       <span class="c"># bt_node, service and action clients</span>
+  px4/       <span class="c"># flight manager</span>
+  sensors/   <span class="c"># camera_publisher, thermal_cam</span>
+  perception/<span class="c"># hotspot, baby counter, gate</span>
+  payload/   <span class="c"># servo, LEDs</span>
+vehicles/    <span class="c"># calibrations</span>
+interfaces/  <span class="c"># launch files, imav_msgs</span>
+app/         <span class="c"># fast_lio, livox, raptor, URDF,</span>
+             <span class="c"># PX4 params and messages</span></pre>
+        <div class="legend"><span><i style="background:#e5322d"></i>core</span><span><i style="background:#3a7bd5"></i>adapters</span><span><i style="background:#1f9d6b"></i>isolated app</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="simulation" class="alt">
+  <div class="wide">
+    <div class="sec-title reveal"><h2>Simulation</h2></div>
+    <div class="col reveal"><p class="just">The simulator is Gazebo Harmonic with PX4 SITL built from the same pinned firmware fork as the vehicle, so the behavior trees, the trajectory generator and the policy interface are exercised exactly as they fly. Run it headless for fast iteration.</p></div>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card reveal"><h3>Worlds</h3><p><code>arena</code>, <code>hangar</code>, <code>mission3_bench</code> and <code>phase4</code>, with windows, bars, tubes, a dark room with dolls, hot boxes, a wind-turbine blade and take-off and landing pads.</p></div>
+      <div class="card reveal"><h3>Sensors</h3><p>Front and down cameras, a Mid-360 pattern GPU LiDAR, IMU, magnetometer, barometer and GNSS, bridged to ROS 2 with <code>ros_gz_bridge</code>.</p></div>
+      <div class="card reveal"><h3>Vehicle model</h3><p>The URDF generated from the CAD, with the PX4 motor model on four rotors and sensor frames taken from the real calibration.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="col">
+    <div class="sec-title reveal"><h2>Get Started</h2></div>
+    <div class="reveal">
+      <p>Ubuntu 22.04 with ROS 2 Humble and Gazebo Harmonic. Clone with submodules so <code>px4_msgs</code> (pinned at PX4 <code>release/1.14</code>) is present:</p>
+<pre class="code"><button>copy</button>git clone --recurse-submodules https://github.com/EESC-LabRoM/mira.git ~/MIRA
+cd ~/MIRA
+source /opt/ros/humble/setup.bash
+colcon build --symlink-install --packages-up-to imav_bt imav_arena hotspot_detector</pre>
+      <p>Fetch and build the pinned PX4 firmware once, then fly mission 1 in simulation:</p>
+<pre class="code"><button>copy</button>./app/raptor/fetch_px4.sh
+cd app/raptor/px4/px4_autopilot &amp;&amp; make px4_sitl_default
+cd ~/MIRA &amp;&amp; source install/setup.bash
+ros2 launch imav_bt mission1_sitl.launch.py gui:=false</pre>
+      <p>On the vehicle, with the estimator and drivers already running:</p>
+<pre class="code"><button>copy</button>ros2 launch imav_bt mission1_physical.launch.py
+ros2 service call /imav_bt/set_running std_srvs/srv/SetBool '{data: true}'
+ros2 service call /imav_bt/abort std_srvs/srv/Trigger   <span class="c"># land now</span></pre>
+      <p class="note">Keep <code>autostart</code> disabled on the aircraft: starting the mission can arm and take off.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="col reveal" style="text-align:center">
+    <div class="sec-title"><h2>Contact</h2></div>
+    <p>MIRA is developed by the Mobile Robotics Group at the University of São Paulo. Questions, bug reports and collaboration proposals are welcome as <a href="https://github.com/EESC-LabRoM/mira/issues">GitHub issues</a>.</p>
+  </div>
+</section>
+
+</main>
+<footer>MIRA · Mobile Robotics Group, University of São Paulo · <a href="https://github.com/EESC-LabRoM/mira">source</a> · 3D viewer built with <a href="https://threejs.org">three.js</a></footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
