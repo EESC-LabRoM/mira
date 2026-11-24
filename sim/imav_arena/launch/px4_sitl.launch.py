@@ -3,7 +3,6 @@ import tempfile
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess, OpaqueFunction, TimerAction
-from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
@@ -12,14 +11,12 @@ from imav_arena.airframe import config_path
 from imav_arena.paths import gz_resource_path, px4_binary, px4_root
 
 
-def _activation_params(activation_source, auto_alt, model):
-    directory = tempfile.mkdtemp(prefix="raptor_px4_params_")
+def _sitl_params(model):
+    directory = tempfile.mkdtemp(prefix="mira_px4_params_")
     path = os.path.join(directory, "px4-rc.params")
     with open(path, "w") as stream:
         stream.write(
             "#!/bin/sh\n"
-            f"param set RLT_ACTIV_SRC {activation_source}\n"
-            f"param set RLT_AUTO_ALT {auto_alt}\n"
             # Vision aiding from gz_mocap_bridge (#66). 11 = HPOS|VPOS|YAW.
             "param set EKF2_EV_CTRL 11\n"
             "param set EKF2_HGT_REF 3\n"
@@ -44,9 +41,7 @@ def _launch_setup(context, *args, **kwargs):
     def value(name):
         return LaunchConfiguration(name).perform(context)
 
-    params_dir = _activation_params(
-        value("activation_source"), value("auto_alt"), value("model")
-    )
+    params_dir = _sitl_params(value("model"))
 
     px4 = ExecuteProcess(
         cmd=[binary, "-d"],
@@ -55,7 +50,7 @@ def _launch_setup(context, *args, **kwargs):
         additional_env={
             "PX4_GZ_WORLDS": value("world_dir"),
             "PX4_GZ_WORLD": value("world"),
-            "PX4_GZ_MODEL": value("model"),
+            "PX4_SIM_MODEL": "gz_" + value("model"),
             "PX4_GZ_MODEL_POSE": value("spawn_pose"),
             "PX4_SYS_AUTOSTART": value("airframe"),
             # rcS appends the ROMFS dir to PATH, so an earlier entry wins.
@@ -68,10 +63,11 @@ def _launch_setup(context, *args, **kwargs):
         },
     )
 
-    agent = ExecuteProcess(
-        cmd=["MicroXRCEAgent", "udp4", "-p", value("agent_port")],
+    agent = Node(
+        package="micro_ros_agent",
+        executable="micro_ros_agent",
+        arguments=["udp4", "-p", "8888"],
         output="screen",
-        condition=IfCondition(LaunchConfiguration("with_agent")),
     )
     mocap = Node(
         package="imav_arena",
@@ -115,18 +111,6 @@ def generate_launch_description():
                 default_value="4001",
                 description="PX4 airframe autostart ID.",
             ),
-            DeclareLaunchArgument(
-                "activation_source",
-                default_value="2",
-                description="RLT_ACTIV_SRC.",
-            ),
-            DeclareLaunchArgument(
-                "auto_alt",
-                default_value="1.5",
-                description="RLT_AUTO_ALT [m].",
-            ),
-            DeclareLaunchArgument("agent_port", default_value="8888"),
-            DeclareLaunchArgument("with_agent", default_value="true"),
             DeclareLaunchArgument("use_sim_time", default_value="true"),
             DeclareLaunchArgument("local_flu", default_value="false"),
             DeclareLaunchArgument(

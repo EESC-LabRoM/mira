@@ -86,16 +86,16 @@ class HotspotDetector(Node):
         self.declare_parameter(
             "calibration_file",
             os.path.join(
-                get_package_share_directory("camera_publisher"),
-                "Data",
+                get_package_share_directory("mira_description"),
+                "calibration",
                 "calibration_down_mira.yaml",
             ),
         )
         self.declare_parameter(
             "thermal_calibration_file",
             os.path.join(
-                get_package_share_directory("thermal_cam"),
-                "Data",
+                get_package_share_directory("mira_description"),
+                "calibration",
                 "calibration_thermal_mira.yaml",
             ),
         )

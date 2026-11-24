@@ -109,7 +109,6 @@ def generate_launch_description():
             DeclareLaunchArgument("altitude", default_value="1.5"),
             DeclareLaunchArgument("handoff_altitude", default_value="1.0"),
             DeclareLaunchArgument("cruise_speed", default_value="0.8"),
-            DeclareLaunchArgument("activation_source", default_value="0"),
             DeclareLaunchArgument("odom_topic", default_value="/odometry"),
             DeclareLaunchArgument("odom_frame", default_value="odom"),
             DeclareLaunchArgument("local_flu", default_value="false"),
@@ -142,10 +141,8 @@ def generate_launch_description():
                 launch_arguments={
                     "gui": LaunchConfiguration("gui"),
                     "sensors": "true",
-                    "activation_source": LaunchConfiguration("activation_source"),
                     "use_sim_time": LaunchConfiguration("use_sim_time"),
                     "world_file": LaunchConfiguration("world_file"),
-                    "auto_alt": LaunchConfiguration("handoff_altitude"),
                     "local_flu": LaunchConfiguration("local_flu"),
                 }.items(),
             ),

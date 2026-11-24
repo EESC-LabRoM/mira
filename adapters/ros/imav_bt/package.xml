@@ -45,7 +45,7 @@
   <exec_depend>python3-jetson-gpio</exec_depend>
 
   <exec_depend>imav_arena</exec_depend>
-  <exec_depend>camera_publisher</exec_depend>
+  <exec_depend>mira_description</exec_depend>
   <exec_depend>gt_gate_detector</exec_depend>
   <exec_depend>thermal_cam</exec_depend>
 

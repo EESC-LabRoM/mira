@@ -10,7 +10,7 @@
     which the hotspot detector scores the crates on, and a fixed-scale mono8
     rendering of it on /thermal/image_viz to look at.
     Tunables live in config/thermal_config.yaml; the camera mount lives in
-    Data/calibration_thermal_AIRFRAME.yaml and is published as static TF.
+    mira_description/calibration and is published as static TF.
 
     adafruit_mlx90640 is vendored inside the package (MIT licence) so no
     system pip install is required.
@@ -32,6 +32,7 @@
   <exec_depend>tf2_ros</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
+  <exec_depend>mira_description</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

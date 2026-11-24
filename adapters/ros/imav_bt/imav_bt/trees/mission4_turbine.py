@@ -23,7 +23,7 @@ MISSION = "mission4"
 def tip_m(ahead, calibration_file=None):
     """Ring tip in base_link: `ahead` metres in front of the front camera."""
     calibration = calibration_file or os.path.join(
-        get_package_share_directory("camera_publisher"), "Data", "calibration_front_mira.yaml"
+        get_package_share_directory("mira_description"), "calibration", "calibration_front_mira.yaml"
     )
     storage = cv2.FileStorage(calibration, cv2.FILE_STORAGE_READ)
     transform = storage.getNode("base_link_T_camera_link").mat()

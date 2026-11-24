@@ -43,7 +43,7 @@ def generate_launch_description():
         DeclareLaunchArgument("sam3_min_memory_mb", default_value="0"),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(arena),
-            launch_arguments={"gui": arg("gui"), "follow": arg("follow"), "sensors": "true", "world_file": "phase4.sdf", "spawn_pose": "0,0,0.3,0,0,0", "activation_source": "0", "auto_alt": arg("handoff_altitude"), "local_flu": "false", "use_sim_time": "true"}.items(),
+            launch_arguments={"gui": arg("gui"), "follow": arg("follow"), "sensors": "true", "world_file": "phase4.sdf", "spawn_pose": "0,0,0.3,0,0,0", "local_flu": "false", "use_sim_time": "true"}.items(),
         ),
         TimerAction(period=30.0, actions=flight),
         TimerAction(period=45.0, actions=[detector]),

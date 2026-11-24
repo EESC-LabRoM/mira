@@ -30,13 +30,11 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "calibration_file",
                 default_value=os.path.join(
-                    get_package_share_directory("camera_publisher"),
-                    "Data",
+                    get_package_share_directory("mira_description"),
+                    "calibration",
                     "calibration_down_mira.yaml",
                 ),
-                description="Mount the pose estimate is projected from. The "
-                "thermal array's file is thermal_cam/Data/"
-                "calibration_thermal_mira.yaml, same format and key.",
+                description="Mount the pose estimate is projected from.",
             ),
             DeclareLaunchArgument(
                 "thermal_topic",
@@ -48,8 +46,8 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "thermal_calibration_file",
                 default_value=os.path.join(
-                    get_package_share_directory("thermal_cam"),
-                    "Data",
+                    get_package_share_directory("mira_description"),
+                    "calibration",
                     "calibration_thermal_mira.yaml",
                 ),
                 description="As-built array mount, the same file thermal_cam "
