@@ -16,7 +16,7 @@ import os
 import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from paths import IMAV_BT
 
 import py_trees  # noqa: E402
 import yaml  # noqa: E402
@@ -99,7 +99,7 @@ class TestSubtreesBuild(unittest.TestCase):
 
     def test_mission4_touches_sam_then_survey_and_steps_back_once(self):
         bb.reset()
-        path = os.path.join(os.path.dirname(__file__), "..", "config", "missions.yaml")
+        path = os.path.join(IMAV_BT, "config", "missions.yaml")
         with open(path) as stream:
             mission4 = yaml.safe_load(stream)["missions"]["mission4"]
         tree = mission4_turbine.build({**mission4, "backend": "live", "shots": 4, "tip_m": 0.1})
@@ -382,6 +382,17 @@ class TestFlightA(unittest.TestCase):
             self.assertEqual(root.status, Status.RUNNING)
         self.assertFalse(bb.snapshot()["running"])
 
+    def test_a_failed_flight_lands_and_does_not_restart(self):
+        arm(bb.FlightPlan.FLIGHT_A)
+        root = build_root(NO_ODOM_REQUIRED, {})
+        land = next(b for b in root.iterate() if b.name == "Land")
+        land.outcome = Status.FAILURE
+        for _ in range(200):
+            root.tick_once()
+        self.assertFalse(bb.snapshot()["running"])
+        takeoffs = [b for b in root.iterate() if b.name == "ArmAndTakeoff"]
+        self.assertTrue(all(b.status == Status.INVALID for b in takeoffs))
+
     def test_operator_can_re_arm_for_another_attempt(self):
         """The 30-minute slot allows several attempts, so disarming must not be
         a one-way door."""
@@ -534,7 +545,7 @@ class TestFlightB(unittest.TestCase):
         )
 
     def test_live_phase4_waits_for_warm_sam_before_takeoff(self):
-        path = os.path.join(os.path.dirname(__file__), "..", "config", "missions.yaml")
+        path = os.path.join(IMAV_BT, "config", "missions.yaml")
         with open(path) as stream:
             mission4 = yaml.safe_load(stream)["missions"]["mission4"]
         mission4 = {**mission4, "backend": "live", "tip_m": 0.1}

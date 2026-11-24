@@ -10,6 +10,8 @@ from imav_bt.traj_gen.maneuvers import Completion, ManeuverLibrary, ZERO, local_
 from imav_bt.traj_gen.segments import _norm, _sub
 from imav_bt.traj_gen.path import Gate
 
+from paths import IMAV_BT
+
 
 GATES = [
     Gate("win_1", (0.0, 1.0, 1.2), (0.0, 1.0, 0.0), 1.0, 0.3),
@@ -174,9 +176,7 @@ class TestManeuverLibrary(unittest.TestCase):
     def test_the_surveyed_circuit_crosses_every_gate_once(self):
         # A link that has to arrive at v_gate over too short a chord buys the
         # time by looping back, which re-crosses a plane it already passed.
-        survey = os.path.join(
-            os.path.dirname(__file__), "..", "config", "arena.yaml"
-        )
+        survey = os.path.join(IMAV_BT, "config", "arena.yaml")
         with open(survey) as stream:
             table = yaml.safe_load(stream)["gates"]
         gates = [
@@ -374,9 +374,7 @@ class TestRoutes(unittest.TestCase):
     """Configured waypoint routes fly independently of surveyed gates."""
 
     def setUp(self):
-        path = os.path.join(
-            os.path.dirname(__file__), "..", "config", "routes.yaml"
-        )
+        path = os.path.join(IMAV_BT, "config", "routes.yaml")
         with open(path) as stream:
             routes = yaml.safe_load(stream)["routes"]
         self.routes = routes
@@ -398,7 +396,7 @@ class TestRoutes(unittest.TestCase):
         the dark room sits a whole survey origin away from where it is."""
         origin = (-2.25, -6.0, 0.0)
         with open(
-            os.path.join(os.path.dirname(__file__), "..", "config", "routes.yaml")
+            os.path.join(IMAV_BT, "config", "routes.yaml")
         ) as stream:
             raw = yaml.safe_load(stream)["routes"]
         surveyed = raw["mission2_enter"]["waypoints"][0]["position"]
@@ -419,7 +417,7 @@ class TestRoutes(unittest.TestCase):
 
     def test_landing_approach_stops_on_the_invariant_pad_centre(self):
         with open(
-            os.path.join(os.path.dirname(__file__), "..", "config", "arena.yaml")
+            os.path.join(IMAV_BT, "config", "arena.yaml")
         ) as stream:
             pad = tuple(yaml.safe_load(stream)["anchors"]["landing_pad"])
         segment = self.library.build("landing_approach", (-2.90, 3.90, 1.89))

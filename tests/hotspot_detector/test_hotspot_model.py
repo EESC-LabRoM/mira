@@ -8,17 +8,16 @@ import unittest
 import cv2
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 from hotspot_detector.model import (camera_mount, camera_rotation,  # noqa: E402
                                     cells_covered, fov_matrix,
                                     interpolate_pose, lid_pose,
                                     project_to_pixel, project_to_plane,
                                     rot_quat, score_in)
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "..", "sensors")
-DOWN = os.path.join(ROOT, "camera_publisher", "Data", "calibration_down_mira.yaml")
-THERMAL = os.path.join(ROOT, "thermal_cam", "Data", "calibration_thermal_mira.yaml")
+from paths import CALIBRATION  # noqa: E402
+
+DOWN = os.path.join(CALIBRATION, "calibration_down_mira.yaml")
+THERMAL = os.path.join(CALIBRATION, "calibration_thermal_mira.yaml")
 
 LID = (0.396, 0.278)
 LID_TOP_Z = 0.132

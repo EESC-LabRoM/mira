@@ -8,7 +8,9 @@ import yaml
 
 from imav_bt.traj_gen.arena import DRONE, clearances, load_world, worst
 
-CONFIG = os.path.join(os.path.dirname(__file__), "../config/arena.yaml")
+from paths import IMAV_BT
+
+CONFIG = os.path.join(IMAV_BT, "config", "arena.yaml")
 
 
 class TestCourseClearance(unittest.TestCase):

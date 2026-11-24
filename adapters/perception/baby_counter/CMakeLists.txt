@@ -16,13 +16,4 @@ install(DIRECTORY config
   DESTINATION share/${PROJECT_NAME}
 )
 
-if(BUILD_TESTING)
-  # Association and tally are pure numpy: no GPU, no engine, no ROS graph.
-  add_test(NAME test_baby_counter
-    COMMAND ${Python3_EXECUTABLE}
-            ${CMAKE_CURRENT_SOURCE_DIR}/test/test_baby_counter.py)
-  set_tests_properties(test_baby_counter
-    PROPERTIES ENVIRONMENT "PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}:$ENV{PYTHONPATH}")
-endif()
-
 ament_package()

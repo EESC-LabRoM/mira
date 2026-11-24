@@ -9,10 +9,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(
-    1, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../sim/imav_arena"))
-)
+from paths import ARENA, CALIBRATION, IMAV_BT
 
 import yaml  # noqa: E402
 
@@ -20,9 +17,8 @@ from imav_arena.airframe import camera_mount  # noqa: E402
 from imav_bt import disc_align  # noqa: E402
 from imav_bt.trees.mission4_turbine import tip_m  # noqa: E402
 
-CONFIG = os.path.join(os.path.dirname(__file__), "../config/missions.yaml")
-ARENA = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../sim/imav_arena"))
-MIRA = os.path.join(ARENA, "..", "..", "adapters", "sensors", "camera_publisher", "Data", "calibration_front_mira.yaml")
+CONFIG = os.path.join(IMAV_BT, "config", "missions.yaml")
+MIRA = os.path.join(CALIBRATION, "calibration_front_mira.yaml")
 K = np.array([[623.44714, 0.0, 251.92527], [0.0, 621.89115, 245.19095], [0.0, 0.0, 1.0]])
 OPTICAL_RPY = (-math.pi / 2, 0.0, -math.pi / 2)
 

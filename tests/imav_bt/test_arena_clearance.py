@@ -13,8 +13,9 @@ import yaml  # noqa: E402
 from imav_bt.behaviors.maneuvers import ExecuteManeuver  # noqa: E402
 from imav_bt.trees import mission1_obstacle  # noqa: E402
 
-CONFIG = os.path.join(os.path.dirname(__file__), "../config/arena.yaml")
-ARENA = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../sim/imav_arena"))
+from paths import ARENA, IMAV_BT  # noqa: E402
+
+CONFIG = os.path.join(IMAV_BT, "config", "arena.yaml")
 
 try:
     from imav_bt.traj_gen.arena import (

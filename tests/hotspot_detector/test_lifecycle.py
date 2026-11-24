@@ -6,9 +6,10 @@ import unittest
 
 import numpy as np
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from paths import HOTSPOT
+
 spec = importlib.util.spec_from_file_location(
-    "hotspot_detector_node", os.path.join(HERE, "scripts", "hotspot_detector_node.py")
+    "hotspot_detector_node", os.path.join(HOTSPOT, "scripts", "hotspot_detector_node.py")
 )
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
@@ -65,6 +66,7 @@ class TestLifecycle(unittest.TestCase):
         detector = object.__new__(module.HotspotDetector)
         detector.ready_service = None
         detector.started = False
+        detector.shutdown_requested = module.Event()
         detector.sam = Sam()
         detector.k = np.eye(3)
         detector.poses = [object()]
