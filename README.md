@@ -55,8 +55,6 @@ sudo apt install ros-humble-foxglove-bridge
 ros2 launch foxglove_bridge foxglove_bridge_launch.xml use_sim_time:=true
 ```
 
-Tests: `python3 -m pytest tests`.
-
 # Fly the vehicle
 
 The flight controller runs the same PX4 as the simulation. Flash the Pixhawk 6C once:
