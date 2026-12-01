@@ -33,7 +33,7 @@ def flatten(source_dir, models_dir):
     sdf_path = os.path.join(source_dir, "model.sdf")
     px4 = px4_models()
     if not os.path.isdir(px4):
-        raise SystemExit(f"PX4 gz models are missing: {px4} (run raptor/fetch_px4.sh)")
+        raise SystemExit(f"PX4 gz models are missing: {px4} (git submodule update --init --recursive)")
     env = dict(os.environ)
     search = os.pathsep.join(
         [px4, models_dir, env.get("GZ_SIM_RESOURCE_PATH", "")]

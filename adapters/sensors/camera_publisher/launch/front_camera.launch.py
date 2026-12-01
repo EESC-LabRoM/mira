@@ -9,8 +9,8 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     calibration = os.path.join(
-        get_package_share_directory('camera_publisher'),
-        'Data', 'calibration_front_mira.yaml')
+        get_package_share_directory('mira_description'),
+        'calibration', 'calibration_front_mira.yaml')
     return LaunchDescription([
         DeclareLaunchArgument(
             'device',

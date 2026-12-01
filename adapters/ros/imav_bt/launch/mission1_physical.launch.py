@@ -1,21 +1,10 @@
 import os
 from typing import List
 
-from ament_index_python.packages import (
-    get_package_prefix,
-    get_package_share_directory,
-)
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import (
-    DeclareLaunchArgument,
-    EmitEvent,
-    ExecuteProcess,
-    IncludeLaunchDescription,
-    RegisterEventHandler,
-)
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
-from launch.event_handlers import OnProcessExit
-from launch.events import Shutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
@@ -35,23 +24,6 @@ def generate_launch_description():
     stage_only = LaunchConfiguration("stage_only")
     odom = LaunchConfiguration("odom_topic")
     altitude = LaunchConfiguration("takeoff_altitude")
-    disable_raptor = ExecuteProcess(
-        cmd=[
-            os.path.join(
-                get_package_prefix("imav_bt"),
-                "lib",
-                "imav_bt",
-                "set_external_mode.py",
-            ),
-            LaunchConfiguration("mavlink_url"),
-            "--activation-source",
-            "0",
-            "--configure-only",
-            "--wait",
-            "120",
-        ],
-        output="screen",
-    )
     bt = Node(
         package="imav_bt",
         executable="bt_node.py",
@@ -95,7 +67,7 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "stage_only",
                 default_value="false",
-                description="Land after centering before win_1 without flying the circuit.",
+                description="Center before win_1, then fly to the pad and land.",
             ),
             DeclareLaunchArgument(
                 "skip",
@@ -218,34 +190,11 @@ def generate_launch_description():
                 description="Takeoff height [m], flown by PX4 before handover.",
             ),
             DeclareLaunchArgument(
-                "mavlink_url",
-                default_value="udpin:0.0.0.0:14551",
-                description="MAVLink endpoint used to disable automatic RAPTOR "
-                "activation. A MAVProxy --out, not the serial device: the "
-                "shell it drives is exclusive and the GCS needs its own stream.",
-            ),
-            DeclareLaunchArgument(
                 "handoff_altitude",
                 default_value="1.45",
                 description="Minimum local altitude accepted after OFFBOARD takeoff.",
             ),
-            RegisterEventHandler(
-                OnProcessExit(
-                    target_action=disable_raptor,
-                    on_exit=lambda event, context: (
-                        [bt]
-                        if event.returncode == 0
-                        else [
-                            EmitEvent(
-                                event=Shutdown(
-                                    reason="RAPTOR disable failed; Mission 1 disabled"
-                                )
-                            )
-                        ]
-                    ),
-                ),
-            ),
-            disable_raptor,
+            bt,
             Node(
                 package="imav_bt",
                 executable="pos_cmd_to_raptor.py",

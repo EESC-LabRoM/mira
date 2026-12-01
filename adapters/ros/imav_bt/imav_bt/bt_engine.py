@@ -160,6 +160,9 @@ class BtEngine(Node):
             for name in self.get_parameter("disabled_missions").value
             if name.strip()
         ]
+        if self.get_parameter("mission1_stage_only").value:
+            self.config["missions"].setdefault("mission1", {})["stage_only"] = True
+            skipped += ["mission2", "mission3"]
         for name in skipped:
             self.config["missions"].setdefault(name, {})["enabled"] = False
         self.get_logger().info(
@@ -169,8 +172,6 @@ class BtEngine(Node):
         )
         if self.get_parameter("mission2_fake").value:
             self.config["missions"].setdefault("mission2", {})["fake"] = True
-        if self.get_parameter("mission1_stage_only").value:
-            self.config["missions"].setdefault("mission1", {})["stage_only"] = True
         self.config.setdefault("landing", {})["precision"] = bool(
             self.get_parameter("precision_landing").value
         )

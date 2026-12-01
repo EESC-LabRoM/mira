@@ -11,7 +11,7 @@ def default_config_path() -> str:
 
 def calibration_path(config: dict) -> str:
     return os.path.join(
-        get_package_share_directory("thermal_cam"), "Data",
+        get_package_share_directory("mira_description"), "calibration",
         f"calibration_thermal_{config['airframe_version']}.yaml")
 
 

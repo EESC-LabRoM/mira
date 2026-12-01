@@ -20,6 +20,7 @@
   <depend>cv_bridge</depend>
   <depend>diagnostic_updater</depend>
   <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>mira_description</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>

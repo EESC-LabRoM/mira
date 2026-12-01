@@ -7,7 +7,7 @@ Isolated from the mission code: the CAD, the URDF and the meshes derived from it
 ├── fusion360/          # Fusion 360 native CAD files
 ├── step/               # STEP exchange format (vendor-neutral)
 └── images/             # Rendered images
-mira_description/       # URDF, meshes, install hook for GZ_SIM_RESOURCE_PATH
+mira_description/       # URDF, meshes, sensor calibration, install hook for GZ_SIM_RESOURCE_PATH
 ```
 
 | Component | Fusion 360 | STEP |
@@ -26,8 +26,7 @@ Frames follow the real-drone calibration (`base_link` is FLU with its origin at 
 | Frame | Source |
 |-------|--------|
 | `lidar_link` | `app/livox/lio_bringup/Data/calibration_lidar_mira.yaml` |
-| `front_camera_link`, `down_camera_link` | `adapters/sensors/camera_publisher/Data/calibration_{front,down}_mira.yaml` |
-| `thermal_cam_link` | `adapters/sensors/thermal_cam/Data/calibration_thermal_mira.yaml` |
+| `front_camera_link`, `down_camera_link`, `thermal_cam_link` | `app/urdf/mira_description/calibration/calibration_{front,down,thermal}_mira.yaml` |
 | `cone_release` | `adapters/ros/imav_bt/Data/calibration_payload_mira.yaml` |
 | `*_optical_frame` | `camera_link` → optical, as in `adapters/sensors/camera_publisher/scripts/static_tf_broadcaster.py` |
 

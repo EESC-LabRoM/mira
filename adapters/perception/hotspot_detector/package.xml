@@ -26,8 +26,7 @@
   <exec_depend>imav_msgs</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
   <exec_depend>python3-opencv</exec_depend>
-  <exec_depend>camera_publisher</exec_depend>
-  <exec_depend>thermal_cam</exec_depend>
+  <exec_depend>mira_description</exec_depend>
   <exec_depend>imav_bt</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>

@@ -57,8 +57,6 @@ def generate_launch_description():
             "model": LaunchConfiguration("model"),
             "spawn_pose": LaunchConfiguration("spawn_pose"),
             "airframe": LaunchConfiguration("airframe"),
-            "activation_source": LaunchConfiguration("activation_source"),
-            "auto_alt": LaunchConfiguration("auto_alt"),
             "local_flu": LaunchConfiguration("local_flu"),
             "base_link_offset_m": LaunchConfiguration("base_link_offset_m"),
             **sim_time,
@@ -115,8 +113,6 @@ def generate_launch_description():
                 "spawn_pose", default_value="-2.25,-6.0,0.3,0,0,0"
             ),
             DeclareLaunchArgument("airframe", default_value="4001"),
-            DeclareLaunchArgument("activation_source", default_value="2"),
-            DeclareLaunchArgument("auto_alt", default_value="1.5"),
             DeclareLaunchArgument("local_flu", default_value="false"),
             DeclareLaunchArgument("use_sim_time", default_value="true"),
             DeclareLaunchArgument(

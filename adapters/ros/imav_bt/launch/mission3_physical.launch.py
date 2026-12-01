@@ -1,20 +1,9 @@
 import os
 from typing import List
 
-from ament_index_python.packages import (
-    get_package_prefix,
-    get_package_share_directory,
-)
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import (
-    DeclareLaunchArgument,
-    EmitEvent,
-    ExecuteProcess,
-    IncludeLaunchDescription,
-    RegisterEventHandler,
-)
-from launch.event_handlers import OnProcessExit
-from launch.events import Shutdown
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
@@ -28,23 +17,6 @@ def generate_launch_description():
     autostart = LaunchConfiguration("autostart")
     odom = LaunchConfiguration("odom_topic")
     altitude = LaunchConfiguration("altitude")
-    disable_raptor = ExecuteProcess(
-        cmd=[
-            os.path.join(
-                get_package_prefix("imav_bt"),
-                "lib",
-                "imav_bt",
-                "set_external_mode.py",
-            ),
-            LaunchConfiguration("mavlink_url"),
-            "--activation-source",
-            "0",
-            "--configure-only",
-            "--wait",
-            "120",
-        ],
-        output="screen",
-    )
     bt = Node(
         package="imav_bt",
         executable="bt_node.py",
@@ -126,8 +98,8 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "calibration_file",
                 default_value=os.path.join(
-                    get_package_share_directory("camera_publisher"),
-                    "Data",
+                    get_package_share_directory("mira_description"),
+                    "calibration",
                     "calibration_down_mira.yaml",
                 ),
                 description="As-built down camera mount, the same file the "
@@ -193,30 +165,7 @@ def generate_launch_description():
                 description="Blinks per call, 0.6 s each. 5 fills the tree's "
                 "3 s hover over the hot box (missions.yaml blink_s).",
             ),
-            DeclareLaunchArgument(
-                "mavlink_url",
-                default_value="udpin:0.0.0.0:14551",
-                description="MAVLink endpoint used to disable automatic RAPTOR "
-                "activation. A MAVProxy --out, not the serial device: the "
-                "shell it drives is exclusive and the GCS needs its own stream.",
-            ),
-            RegisterEventHandler(
-                OnProcessExit(
-                    target_action=disable_raptor,
-                    on_exit=lambda event, context: (
-                        [bt]
-                        if event.returncode == 0
-                        else [
-                            EmitEvent(
-                                event=Shutdown(
-                                    reason="RAPTOR disable failed; Mission 3 disabled"
-                                )
-                            )
-                        ]
-                    ),
-                ),
-            ),
-            disable_raptor,
+            bt,
             # The only setpoint producer on the vehicle: it takes off, flies the
             # tree's goals at cruise_speed and holds. hold_setpoint stays True,
             # unlike Mission 1, where traj_gen takes the stream over after takeoff.

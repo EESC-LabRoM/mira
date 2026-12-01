@@ -1,4 +1,15 @@
 [submodule "app/px4_msgs"]
 	path = app/px4_msgs
 	url = https://github.com/PX4/px4_msgs.git
-	branch = release/1.14
+	branch = release/1.15
+[submodule "app/micro_ros_agent"]
+	path = app/micro_ros_agent
+	url = https://github.com/micro-ROS/micro-ROS-Agent.git
+	branch = humble
+[submodule "app/micro_ros_msgs"]
+	path = app/micro_ros_msgs
+	url = https://github.com/micro-ROS/micro_ros_msgs.git
+	branch = humble
+[submodule "app/px4/PX4-Autopilot"]
+	path = app/px4/PX4-Autopilot
+	url = https://github.com/PX4/PX4-Autopilot.git

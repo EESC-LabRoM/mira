@@ -3,18 +3,8 @@ from typing import List
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import (
-    DeclareLaunchArgument,
-    EmitEvent,
-    ExecuteProcess,
-    GroupAction,
-    IncludeLaunchDescription,
-    RegisterEventHandler,
-    TimerAction,
-)
-from launch.conditions import IfCondition, UnlessCondition
-from launch.event_handlers import OnProcessExit
-from launch.events import Shutdown
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import (
     LaunchConfiguration,
@@ -37,7 +27,6 @@ def generate_launch_description():
     odom = "/odometry"
     stage_only = LaunchConfiguration("stage_only")
     handoff = LaunchConfiguration("handoff_altitude")
-    external_mode = LaunchConfiguration("external_mode")
     bt = Node(
         package="imav_bt",
         executable="bt_node.py",
@@ -193,20 +182,6 @@ def generate_launch_description():
             }.items(),
         ),
     ]
-    external = ExecuteProcess(
-        cmd=[
-            "ros2",
-            "run",
-            "imav_bt",
-            "set_external_mode.py",
-            LaunchConfiguration("mavlink_url"),
-            "--wait",
-            "120",
-        ],
-        output="screen",
-        condition=IfCondition(external_mode),
-    )
-
     return LaunchDescription(
         [
             DeclareLaunchArgument(
@@ -217,12 +192,13 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "stage_only",
                 default_value="false",
-                description="Land after centering before win_1.",
+                description="Center before win_1, then fly to the pad and land.",
             ),
             DeclareLaunchArgument(
                 "skip",
-                default_value="",
-                description="Missions to skip, comma separated: skip:=mission2.",
+                default_value="mission3",
+                description="Missions to skip, comma separated. Mission 3 needs "
+                "SAM3 weights and a thermal camera the simulator does not have.",
             ),
             DeclareLaunchArgument(
                 "gate_source",
@@ -261,16 +237,6 @@ def generate_launch_description():
                 "sensors",
                 default_value="true",
                 description="Bridge camera and lidar into ROS with sensor TFs.",
-            ),
-            DeclareLaunchArgument(
-                "mavlink_url",
-                default_value="udpin:0.0.0.0:14550",
-                description="MAVLink endpoint used to configure external mode.",
-            ),
-            DeclareLaunchArgument(
-                "external_mode",
-                default_value="false",
-                description="Configure PX4 external mode before starting the tree.",
             ),
             DeclareLaunchArgument(
                 "sam3_engine",
@@ -317,23 +283,6 @@ def generate_launch_description():
                 DeclareLaunchArgument(name, default_value=default, description=description)
                 for name, (default, description) in SPEEDS.items()
             ],
-            RegisterEventHandler(
-                OnProcessExit(
-                    target_action=external,
-                    on_exit=lambda event, context: (
-                        [bt]
-                        if event.returncode == 0
-                        else [
-                            EmitEvent(
-                                event=Shutdown(
-                                    reason="EXTERNAL setup failed; Mission 1 disabled"
-                                )
-                            )
-                        ]
-                    ),
-                ),
-                condition=IfCondition(external_mode),
-            ),
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(os.path.join(arena, "arena.launch.py")),
                 launch_arguments={
@@ -342,19 +291,11 @@ def generate_launch_description():
                     "sensors": LaunchConfiguration("sensors"),
                     "world_file": [LaunchConfiguration("course"), ".sdf"],
                     "see_through": LaunchConfiguration("see_through"),
-                    "activation_source": "0",
-                    "auto_alt": handoff,
                     "local_flu": "false",
                     "use_sim_time": "true",
                 }.items(),
             ),
             TimerAction(period=30.0, actions=flight),
-            TimerAction(
-                period=45.0,
-                actions=[
-                    external,
-                    GroupAction(actions=[bt], condition=UnlessCondition(external_mode)),
-                ],
-            ),
+            TimerAction(period=45.0, actions=[bt]),
         ]
     )

@@ -14,7 +14,7 @@ install(PROGRAMS
   scripts/check_thermal_alignment.py
   DESTINATION lib/${PROJECT_NAME}
 )
-install(DIRECTORY config Data launch
+install(DIRECTORY config launch
   DESTINATION share/${PROJECT_NAME})
 
 ament_package()

@@ -5,6 +5,7 @@ from typing import Optional
 import py_trees
 
 from imav_bt import blackboard as bb
+from imav_bt.behaviors.bookkeeping import StopRunning
 from imav_bt.behaviors.flight import emergency_land
 from imav_bt.behaviors.guards import FlightPlanIs, SafetyLimits, SafetyTripped
 from imav_bt.behaviors.stubs import Stub, step_factory
@@ -30,20 +31,44 @@ def safety_limits_from(config: Optional[dict]) -> SafetyLimits:
     )
 
 
-def safety_branch(config: Optional[dict] = None):
+def land_here(config: Optional[dict] = None):
     step = step_factory((config or {}).get("safety"))
-    responder = emergency_land(config) or step(
+    return emergency_land(config) or step(
         "EmergencyLand",
         "controlled descent and disarm at current position",
     )
 
+
+def safety_branch(config: Optional[dict] = None):
     return py_trees.composites.Sequence(
         "SafetyOverride",
         memory=False,
         children=[
             SafetyTripped("Emergency?", limits=safety_limits_from(config)),
             py_trees.decorators.FailureIsRunning(
-                name="Keep responding", child=responder
+                name="Keep responding", child=land_here(config)
+            ),
+        ],
+    )
+
+
+def run_plan(name, plan, flight_plan, config):
+    return py_trees.composites.Sequence(
+        f"Run {name}",
+        memory=False,
+        children=[
+            FlightPlanIs(f"Plan is {name}?", flight_plan),
+            py_trees.composites.Selector(
+                f"{name} or land",
+                memory=True,
+                children=[
+                    plan,
+                    py_trees.composites.Sequence(
+                        "Land and stop",
+                        memory=True,
+                        children=[land_here(config), StopRunning()],
+                    ),
+                ],
             ),
         ],
     )
@@ -56,22 +81,8 @@ def flight_plan_runner(
         "FlightPlanRunner",
         memory=False,
         children=[
-            py_trees.composites.Sequence(
-                "Run FlightA",
-                memory=False,
-                children=[
-                    FlightPlanIs("Plan is FlightA?", bb.FlightPlan.FLIGHT_A),
-                    flight_a.build(config, arena),
-                ],
-            ),
-            py_trees.composites.Sequence(
-                "Run FlightB",
-                memory=False,
-                children=[
-                    FlightPlanIs("Plan is FlightB?", bb.FlightPlan.FLIGHT_B),
-                    flight_b.build(config, arena),
-                ],
-            ),
+            run_plan("FlightA", flight_a.build(config, arena), bb.FlightPlan.FLIGHT_A, config),
+            run_plan("FlightB", flight_b.build(config, arena), bb.FlightPlan.FLIGHT_B, config),
         ],
     )
 

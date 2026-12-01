@@ -3,13 +3,13 @@
 # thermal_config.yaml - MLX90640 thermal camera runtime configuration.
 #
 # Units in both the key suffix and the comment. The camera mount lives in
-# Data/calibration_thermal_<airframe_version>.yaml, not here.
+# mira_description/calibration/calibration_thermal_<airframe_version>.yaml.
 
 ########################################################################
 # Airframe
 ########################################################################
 
-# Selects Data/calibration_thermal_<airframe_version>.yaml for the camera mount.
+# Selects calibration_thermal_<airframe_version>.yaml for the camera mount.
 airframe_version: "mira"
 
 # Frame prefix: TF publishes <camera_name>_link and <camera_name>_optical_frame,
