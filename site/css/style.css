@@ -237,3 +237,16 @@ footer a{color:var(--muted);text-decoration:underline}
 .btrack em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.7}
 @media (prefers-reduced-motion:reduce){.btrack i{transition:none}}
 @media (max-width:820px){.brow{grid-template-columns:110px 1fr 56px}}
+
+body.plain main{margin-left:0}
+.plainbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 28px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500}
+.plainbar a{color:var(--ink)}
+.plainbar .b{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.plainbar .b svg{width:30px;height:30px}
+table.spec tr.grp td{background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;width:auto}
+table.spec td.num{white-space:nowrap;text-align:right}
+table.spec th.num{text-align:right}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:1px 10px;font-size:12px;color:var(--ink);cursor:pointer}
+.links a:hover{border-color:var(--accent);text-decoration:none}
+table.spec.wide td:first-child{width:auto}

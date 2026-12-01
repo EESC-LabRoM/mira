@@ -22,6 +22,11 @@
   <a href="https://eesc-labrom.github.io/mira/#mechanical">Interactive 3D model</a>
   &nbsp;·&nbsp;
   <a href="#run-it">Run it</a>
+  <a href="https://eesc-labrom.github.io/mira/hardware-guide/">Hardware Guide</a>
+  &nbsp;·&nbsp;
+  <a href="https://vln-on-the-fly.github.io/">VLN on the Fly</a>
+  &nbsp;·&nbsp;
+  <a href="#install">Get started</a>
 </div>
 
 **MIRA** is an open-source micro-UAV for indoor research, described in [this paper](https://arxiv.org/abs/2607.11785): a replicable 3D-printed airframe with detachable arms, a ROS 2 to PX4 bridge over uXRCE-DDS, and the behavior-tree mission stack the team flies at IMAV. The same code flies in Gazebo Harmonic with PX4 SITL and on the vehicle.
