@@ -13,3 +13,15 @@
 [submodule "app/px4/PX4-Autopilot"]
 	path = app/px4/PX4-Autopilot
 	url = https://github.com/PX4/PX4-Autopilot.git
+[submodule "app/aerial/UMI-on-Air"]
+	path = app/aerial/UMI-on-Air
+	url = https://github.com/LeCAR-Lab/UMI-on-Air.git
+[submodule "app/aerial/universal_manipulation_interface"]
+	path = app/aerial/universal_manipulation_interface
+	url = https://github.com/real-stanford/universal_manipulation_interface.git
+[submodule "app/aerial/isaaclab-hiveboard"]
+	path = app/aerial/isaaclab-hiveboard
+	url = https://github.com/hiveboard-bench/isaaclab-hiveboard.git
+[submodule "app/aerial/hiveboard-rl"]
+	path = app/aerial/hiveboard-rl
+	url = https://github.com/hiveboard-bench/hiveboard-rl.git
